@@ -5,7 +5,7 @@ CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 PY=${PY:-python3}
 mkdir -p png/act png/nav png/wf
 plantuml -tpng -o "$PWD/png" diagramy/*.puml
-plantuml -tpng -o "$PWD/png/act" diagramy/aktywnosci/*.puml
+./diagramy/aktywnosci/render_act.sh
 plantuml -tpng -o "$PWD/png/nav" diagramy/nawigacja/*.puml
 (cd prototypy && python3 wf.py)
 for f in prototypy/uc*_v*.html; do

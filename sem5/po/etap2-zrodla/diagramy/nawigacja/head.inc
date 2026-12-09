@@ -1,10 +1,12 @@
 skinparam dpi 200
 skinparam defaultFontName Arial
 skinparam shadowing false
-skinparam state {
- BackgroundColor #FFFFFF
- BorderColor #444444
+skinparam classAttributeIconSize 0
+skinparam class {
+ BackgroundColor #E4DCD8
+ BorderColor #7A6A63
+ ArrowColor #7A6A63
 }
-skinparam ArrowColor #333333
+hide circle
+hide empty methods
 left to right direction
-hide empty description

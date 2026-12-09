@@ -1,11 +1,31 @@
 @startuml
 !include head.inc
-title UC06 Powierz zajęcia — mapa nawigacji
-state "V1: Plan powierzeń" as V1
-state "V2: Nowe powierzenie" as V2
-[*] --> V1 : menu „Plan powierzeń”
-V1 --> V2 : „Powierz” przy formie zajęć
-V2 --> V2 : zmiana prowadzącego\nlub liczby godzin\n(odświeżenie podglądu)
-V2 --> V1 : „Zapisz powierzenie”
-V2 --> V1 : „Anuluj”
+class "V1 Strona planu powierzeń" as V1 <<server page>> {
+  kierunki: Kierunek [1..*]
+  plany: Plan powierzeń [1..*]
+  planPowierzen: Plan powierzeń [1]
+  zapotrzebowania: Zapotrzebowanie [0..*]
+}
+class "V2 Strona powierzenia" as V2 <<server page>> {
+  zapotrzebowanie: Zapotrzebowanie [1]
+  prowadzacy: Prowadzący [0..*]
+  preferencje: Preferencja prowadzącego [0..*]
+  rozliczenia: Roczne rozliczenie pensum [0..*]
+  powierzenie: Powierzenie zajęć [1]
+}
+class "UC08 V1 Strona powierzeń formy zajęć" as U8 <<server page>> {
+  zapotrzebowanie: Zapotrzebowanie [1]
+}
+class "UC19 V1 Strona dorobienia grupy" as U19 <<server page>> {
+  zapotrzebowanie: Zapotrzebowanie [1]
+}
+class "Komunikat" as K <<message>> {
+  treść: String
+}
+V1 ..> V2 : <<navigates>>
+V2 ..> V1 : <<navigates back>>
+V1 ..> U8 : <<navigates>>
+V1 ..> U19 : <<navigates>>
+V2 ..> K : <<show popup>>
+K ..> V2 : <<hide popup>>
 @enduml

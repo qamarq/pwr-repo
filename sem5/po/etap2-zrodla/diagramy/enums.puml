@@ -29,10 +29,6 @@ enum StatusZgloszenia {
   zrealizowane
   odrzucone
 }
-enum GrupaPracownicza {
-  badawczoDydaktyczna
-  dydaktyczna
-}
 enum Stanowisko {
   profesor
   profesorUczelni
@@ -84,12 +80,11 @@ RodzajZajec -[hidden]> RodzajSemestru
 RodzajSemestru -[hidden]> StopienStudiow
 StopienStudiow -[hidden]> FormaStudiow
 FormaStudiow -[hidden]> StatusPlanu
-RodzajZajec -[hidden]-> GrupaPracownicza
-GrupaPracownicza -[hidden]> Stanowisko
+RodzajZajec -[hidden]-> Stanowisko
 Stanowisko -[hidden]> PodstawaZnizki
 PodstawaZnizki -[hidden]> StatusZgloszenia
 StatusZgloszenia -[hidden]> Rola
-GrupaPracownicza -[hidden]-> StatusPropozycji
+Stanowisko -[hidden]-> StatusPropozycji
 StatusPropozycji -[hidden]> RodzajOdpowiedzi
 RodzajOdpowiedzi -[hidden]> KanalOdpowiedzi
 KanalOdpowiedzi -[hidden]> ZadanieZmiany

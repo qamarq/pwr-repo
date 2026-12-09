@@ -1,12 +1,27 @@
 @startuml
 !include head.inc
-title UC09 Przeglądaj stan powierzeń — mapa nawigacji
-state "V1: Stan powierzeń" as V1
-state "V2: Szczegóły pozycji" as V2
-state "UC06 – V2: Nowe powierzenie" as U6
-[*] --> V1 : menu „Stan powierzeń”
-V1 --> V1 : „Obsada” / „Pensum” /\n„Propozycje”, filtry
-V1 --> V2 : wybór wiersza
-V2 --> V1 : „Wróć do zestawienia”
-V2 --> U6 : „Powierz zajęcia”\n(nieobsadzona forma)
+class "V1 Strona stanu powierzeń" as V1 <<server page>> {
+  semestry: Semestr [1..*]
+  semestr: Semestr [1]
+  zapotrzebowania: Zapotrzebowanie [0..*]
+  rozliczenia: Roczne rozliczenie pensum [0..*]
+  propozycje: Wersja propozycji [0..*]
+}
+class "V2 Strona szczegółów pozycji" as V2 <<server page>> {
+  nauczyciel: Nauczyciel akademicki [1]
+  powierzenia: Powierzenie zajęć [0..*]
+  znizki: Zniżka pensum [0..*]
+  propozycje: Wersja propozycji [0..*]
+}
+class "UC06 V2 Strona powierzenia" as U6 <<server page>> {
+  zapotrzebowanie: Zapotrzebowanie [1]
+}
+class "Komunikat" as K <<message>> {
+  treść: String
+}
+V1 ..> V2 : <<navigates>>
+V2 ..> V1 : <<navigates back>>
+V2 ..> U6 : <<navigates>>
+V1 ..> K : <<show popup>>
+K ..> V1 : <<hide popup>>
 @enduml

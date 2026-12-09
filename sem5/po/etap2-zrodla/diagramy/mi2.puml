@@ -14,9 +14,20 @@ class "Nauczyciel akademicki" as Nauczyciel {
 class "Ekspert zewnętrzny" as Ekspert {
   numerUmowy: String [0..1]
 }
-class "Roczne rozliczenie pensum" as Rozliczenie {
-  grupaPracownicza: GrupaPracownicza
+class "Grupa pracownicza" as Grupa {
+  nazwa: String {unikalna}
+  progZgodyPisemnej: Integer {% pensum bazowego}
+}
+class "Norma pensum" as Norma {
   stanowisko: Stanowisko
+  pensumBazowe: Integer
+  limitMaksymalny: Integer {% pensum bazowego}
+  limitZeZgodaProrektora: Integer [0..1] {%}
+}
+class "Wydział" as Wydzial {
+  ...
+}
+class "Roczne rozliczenie pensum" as Rozliczenie {
   wymiarEtatu: Decimal
   zgodaProrektora: Boolean
   /pensumBazowe: Integer
@@ -60,12 +71,22 @@ Prowadzacy "1" *-- "0..*" Preferencja : zgłasza >
 Preferencja "0..*" -- "1" Semestr : dotyczy >
 Preferencja "0..*" -- "0..1" Kurs : wskazuje >
 Konto "0..1" -- "0..1" Prowadzacy : należy do >
+Konto "0..*" -- "0..1" Wydzial : obsługuje >
+Prowadzacy "0..*" -- "1" Wydzial : zatrudniony na >
+Grupa "1" *-- "1..*" Norma : określa >
+Rozliczenie "0..*" -- "1" Norma : według >
 
 note right of Rozliczenie
   Co najwyżej jedno rozliczenie na nauczyciela
   w danym roku akademickim; kolejne rozliczenia
   tworzą historię z poprzednich lat.
+  /pensumBazowe = Norma pensum.pensumBazowe × wymiarEtatu.
   /godzinyPowierzone = suma liczbaGodzin
   Powierzeń nauczyciela w obu Semestrach roku.
+end note
+note bottom of Grupa
+  Progi i limity są danymi (np. 125% i 220%
+  dla grupy badawczo-dydaktycznej), a nie
+  stałymi w kodzie – zmienia je administrator.
 end note
 @enduml

@@ -1,16 +1,34 @@
 @startuml
 !include head.inc
-title UC12 Odpowiedz na propozycję przydziału — mapa nawigacji
-state "V1: Propozycja przydziału" as V1
-state "V2: Potwierdzenie akceptacji" as V2
-state "V3: Zgłoszenie uwag" as V3
-state "V4: Odpowiedź zapisana" as V4
-[*] --> V1 : odnośnik z wiadomości e-mail
-V1 --> V2 : „Akceptuję”
-V2 --> V4 : „Potwierdź”
-V2 --> V1 : „Anuluj”
-V1 --> V3 : „Zgłaszam uwagi”
-V3 --> V4 : „Wyślij uwagi”
-V3 --> V1 : „Wróć”
-V4 --> [*] : „Zamknij”
+class "V1 Strona propozycji przydziału" as V1 <<server page>> {
+  wersja: Wersja propozycji [1]
+  pozycje: Pozycja propozycji [1..*]
+  rozliczenie: Roczne rozliczenie pensum [0..1]
+  powierzeniaDrugiegoSemestru: Powierzenie zajęć [0..*]
+}
+class "V2 Potwierdzenie akceptacji" as V2 <<message>> {
+  treść: String
+  zgodaNaPrzekroczenie: Boolean
+}
+class "V3 Strona zgłoszenia uwag" as V3 <<server page>> {
+  pozycje: Pozycja propozycji [1..*]
+  uwagi: Uwaga do pozycji [0..*]
+  odpowiedz: Odpowiedź prowadzącego [1]
+}
+class "V4 Strona potwierdzenia odpowiedzi" as V4 <<server page>> {
+  odpowiedz: Odpowiedź prowadzącego [1]
+}
+class "Komunikat" as K <<message>> {
+  treść: String
+}
+V1 ..> V2 : <<show popup>>
+V2 ..> V1 : <<hide popup>>
+V2 ..> V4 : <<navigates>>
+V1 ..> V3 : <<navigates>>
+V3 ..> V1 : <<navigates back>>
+V3 ..> V4 : <<navigates>>
+V1 ..> K : <<show popup>>
+K ..> V1 : <<hide popup>>
+V3 ..> K : <<show popup>>
+K ..> V3 : <<hide popup>>
 @enduml

@@ -5,6 +5,7 @@ actor "Osoba dokonująca\npowierzeń" as ODP
 rectangle "FLAME" {
   usecase "UC01 Importuj dane\nz arkusza XLSX" as UC01
   usecase "UC02 Zarządzaj\nprogramem studiów" as UC02
+  usecase "UC22 Utwórz\ninstancję planu" as UC22
   usecase "UC03 Określ\nzapotrzebowanie" as UC03
   usecase "UC04 Zarządzaj danymi\nprowadzących i pensum" as UC04
   usecase "UC06 Powierz zajęcia" as UC06
@@ -17,6 +18,7 @@ rectangle "FLAME" {
 }
 ODP --> UC01
 ODP --> UC02
+ODP --> UC22
 ODP --> UC03
 ODP --> UC04
 ODP --> UC06

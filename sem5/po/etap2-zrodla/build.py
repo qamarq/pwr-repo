@@ -140,42 +140,36 @@ def flow_table(actor, steps, note):
 
 def uc_spec(uc):
     L, R = 2240, 7120
-    out = []
     rows = [
         (tp('Identyfikator', True), tp(uc['id'])),
         (tp('Nazwa', True), tp(uc['name'])),
         (tp('Aktor główny', True), tp(uc['actor'])),
         (tp('Aktorzy pomocniczy', True), tp(uc['sec'])),
         (tp('Krótki opis', True), tp(uc['desc'])),
-        (tp('Warunki początkowe', True), tp(uc['pre'])),
+        (tp('Wyzwalacz', True), tp(uc['trigger'])),
+        (tp('Warunki wstępne', True), tp(uc['pre'])),
         (tp('Warunki końcowe', True), tp(uc['post'])),
+        (tp('Reguły', True), ''.join(tp(r) for r in uc['rules'])),
+        (tp('Komunikaty', True), ''.join(tp(m) for m in uc['msgs'])),
     ]
-    for name, steps, note in uc['flows']:
-        rows.append((tp(name, True), flow_table(uc['actor'], steps, note) + '<w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p>'))
-    data = ''.join(tbullet(t) if k == 'b' else tp(t) for k, t in uc['data'])
-    rows.append((tp('Dane', True), data))
-    io_rows = [['Krok', 'Wejście (WE)', 'Wyjście (WY)']] + [list(r) for r in IO[uc['id']]]
-    rows.append((tp('WE/WY – obiekty modelu informacyjnego', True), table([760, 2800, 3360], io_rows, header_fill='E7E6E6') + '<w:p><w:pPr><w:spacing w:after="0"/></w:pPr></w:p>'))
     grid = f'<w:gridCol w:w="{L}"/><w:gridCol w:w="{R}"/>'
     xml = (f'<w:tbl><w:tblPr><w:tblW w:w="{L+R}" w:type="dxa"/><w:tblBorders>{BORDER}</w:tblBorders><w:tblLayout w:type="fixed"/>'
            f'<w:tblCellMar><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar><w:tblLook w:val="04A0" w:firstRow="0" w:lastRow="0" w:firstColumn="1" w:lastColumn="0" w:noHBand="0" w:noVBand="1"/></w:tblPr><w:tblGrid>{grid}</w:tblGrid>')
     for l, r in rows:
         xml += f'<w:tr>{cell(l, L, "D9D9D9")}{cell(r, R)}</w:tr>'
     xml += '</w:tbl>'
-    out.append(heading(f'{uc["id"]} {uc["name"]}', 2))
-    out.append(xml)
-    img, note = ACT[uc['id']]
-    out.append(p(''))
-    out.append(image(img, max_h_in=7.4))
+    out = [heading(f'{uc["id"]} {uc["name"]}', 2), xml, p('')]
+    out.append(image(ACT[uc['id']], max_h_in=8.6))
     out.append(caption(f'{uc["id"]} {uc["name"]} – diagram aktywności'))
-    out.append(p(f'**Komentarz.** {note}'))
+    out.append(p(f'**Komentarz.** {uc["comment"]}'))
+    out.append(p(''))
     return ''.join(out)
 
 
 body = []
 
 # 1. Specyfikacja wymagań
-body.append(p('Wymagania funkcjonalne zapisano jako historyjki użytkownika pogrupowane w epiki. Priorytety (MoSCoW) i planowane wydania są zgodne z wizją z etapu I. Ostatnia kolumna wskazuje przypadki użycia realizujące historyjkę. Względem wizji uzupełniono wymagania dotyczące tworzenia i importu danych o kierunkach i planach studiów (E1).'))
+body.append(p('Wymagania funkcjonalne zapisano jako historyjki użytkownika pogrupowane w epiki. Priorytety (MoSCoW) i planowane wydania są zgodne z wizją z etapu I. Ostatnia kolumna wskazuje przypadki użycia realizujące historyjkę. Względem wizji uzupełniono wymagania dotyczące tworzenia i importu danych o kierunkach i planach studiów oraz tworzenia instancji planu – naboru z semestrem rozpoczęcia (E1, US33).'))
 for epic, stories in EPICS:
     body.append(p(f'**{epic}**', keep=True, spacing='<w:spacing w:before="200" w:after="80"/>'))
     rows = [['ID', 'Historyjka użytkownika', 'Priorytet', 'Wydanie', 'PU']]
@@ -192,12 +186,14 @@ for f, c in [('uc1.png', 'Widok 1 – dane i przygotowanie powierzeń'), ('uc2.p
     body.append(caption(c))
 body.append(p('**Aktorzy**', keep=True))
 body.append(table([2600, 6760], [['Aktor', 'Opis']] + [list(a) for a in ACTORS]))
+body.append(p('**Przypadki użycia**', keep=True, spacing='<w:spacing w:before="200" w:after="80"/>'))
+body.append(table([760, 2300, 2000, 4300], [['ID', 'Nazwa', 'Aktorzy', 'Krótki opis']] + [list(u) for u in UC_SUMMARY]))
 body.append(p(''))
 uc_diag_xml = ''.join(body)
 
 body = []
 body.append(heading('Specyfikacja przypadków użycia', 1))
-body.append(p('Wyspecyfikowano cztery przypadki użycia (po dwa na członka zespołu): powierzenie zajęć z kontrolą pensum (UC06), przegląd stanu powierzeń (UC09), odpowiedź prowadzącego na propozycję przydziału (UC12) i pobranie zatwierdzonych powierzeń przez dział kształcenia (UC17). Każdy przypadek opisano tabelarycznie – z wejściami i wyjściami (WE/WY) wskazanymi jako obiekty klas modelu informacyjnego – i uzupełniono diagramem aktywności z komentarzem; notatki «WE»/«WY» na diagramach wskazują te same obiekty. Numery reguł biznesowych (RB) odnoszą się do etapu I.'))
+body.append(p(SPEC_INTRO))
 for uc in UCS:
     body.append(uc_spec(uc))
 uc_spec_xml = ''.join(body)
@@ -213,7 +209,7 @@ for pr in PROTOS:
     name = next(u['name'] for u in UCS if u['id'] == pr['id'])
     body.append(heading(f"{pr['id']} {name}", 2))
     body.append(image(pr['nav']))
-    body.append(caption(f"{pr['id']} – mapa nawigacji"))
+    body.append(caption(f"{pr['id']} – mapa nawigacyjna przypadku użycia (diagram klas, profil UML)"))
     for f, c in pr['views']:
         body.append(image(f, max_w_in=6.3))
         body.append(caption(f"{pr['id']} {c}"))
@@ -297,6 +293,29 @@ b = doc.index('<w:sectPr')
 doc = doc[:a] + model_xml + doc[b:]
 
 open(f'{OUT}/word/document.xml', 'w', encoding='utf8').write(doc)
+
+PROJECT = 'FLAME – Faculty Load Allocation Management Engine'
+COMPANY = 'Politechnika Wrocławska'
+DOC_DATE = '09.12.2026'
+hdr = open(f'{OUT}/word/header1.xml', encoding='utf8').read()
+hdr = hdr.replace('&lt;Project Name&gt;', PROJECT).replace('&lt;dd/mmm/yy&gt;', DOC_DATE)
+open(f'{OUT}/word/header1.xml', 'w', encoding='utf8').write(hdr)
+ftr = open(f'{OUT}/word/footer1.xml', encoding='utf8').read()
+ftr = ftr.replace('&lt;Company Name&gt;', COMPANY)
+open(f'{OUT}/word/footer1.xml', 'w', encoding='utf8').write(ftr)
+core = open(f'{OUT}/docProps/core.xml', encoding='utf8').read()
+if '<dc:subject' in core:
+    core = re.sub(r'<dc:subject>.*?</dc:subject>|<dc:subject/>', f'<dc:subject>{PROJECT}</dc:subject>', core, flags=re.S)
+else:
+    core = core.replace('</cp:coreProperties>', f'<dc:subject>{PROJECT}</dc:subject></cp:coreProperties>')
+core = core.replace('<dc:title>Vision</dc:title>', '<dc:title>Wyniki etapu II – FLAME</dc:title>')
+open(f'{OUT}/docProps/core.xml', 'w', encoding='utf8').write(core)
+app = open(f'{OUT}/docProps/app.xml', encoding='utf8').read()
+if '<Company' in app:
+    app = re.sub(r'<Company>.*?</Company>|<Company/>', f'<Company>{COMPANY}</Company>', app, flags=re.S)
+else:
+    app = app.replace('</Properties>', f'<Company>{COMPANY}</Company></Properties>')
+open(f'{OUT}/docProps/app.xml', 'w', encoding='utf8').write(app)
 
 # images: media, rels, content types
 os.makedirs(f'{OUT}/word/media', exist_ok=True)
