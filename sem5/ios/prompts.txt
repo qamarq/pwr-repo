@@ -1,0 +1,86 @@
+ZADANIE 1 – Projekt UI aplikacji mobilnej iOS
+Temat: Przewodnik miejski – „Krasnal”, przewodnik po Wrocławiu
+Projekt w Figmie: https://www.figma.com/design/5IZMG2BV7N4hI4M5ovdZmV
+
+NARZĘDZIA
+- Claude Code (model Claude Opus 5.5) połączony z serwerem Figma MCP. Model budował
+  ekrany kodem Figma Plugin API (narzędzie use_figma): zmienne, style, komponenty
+  i ekrany jako edytowalne warstwy, bez wklejania gotowych grafik.
+- Figma AI (narzędzie generate_image, model gpt-image-2.5-flare) do zdjęć atrakcji.
+- Eksport ekranów: Figma MCP download_assets (PNG @3x, 1179×2556 px).
+
+Oznaczenia ekranów:
+  E1 Odkrywaj (start) | E2 Kategoria: Zabytki | E3 Szczegóły atrakcji (Ostrów Tumski)
+  E4 Arkusz „Dodaj do planu” | E5 Plan zwiedzania | E6 Mapa: prowadzenie trasą
+  DS – strona z design systemem (komponenty, tokeny)
+
+======================================================================
+A. PROMPTY GŁÓWNE (Claude Code + Figma MCP)
+======================================================================
+
+[P1] Dotyczy: wszystkich ekranów (rozpoznanie zadania)
+"poeksploruj to zadanko i przedstaw co jest do zrobienia, chce to zrobic przez figma mcp, wiec napisz jaki temat proponujesz, ile ekranow i jakie, i co trzeba bedzie oddac: <wklejona treść Zadania 1: cel, opis, wymagania, materiały do oddania, kryteria oceny>"
+
+[P2] Dotyczy: wszystkich ekranów (brief)
+"okej to robimy przewodnik po wroclawiu (krasnale, rynek, ostrow tumski), 6 ekranow: start/odkrywaj, wyniki i kategorie, szczegoly atrakcji, mapa, plan zwiedzania i zapisane, wszystko w ramce iphone 15 (393x852) i ma wygladac jak normalne ios, tab bar, duze tytuly, sf pro, przyciski min 44pt. pliki wrzuc do sem5/ios, eksport ekranow do png i pdf + prompts.txt i analiza.pdf"
+
+[P3] Dotyczy: wszystkich ekranów (potwierdzenie planu)
+"git, zalogowalem sie do figmy, lec z tym. zacznij od design systemu a potem ekrany po kolei, i po kazdym kroku rob screena i sprawdzaj czy nic sie nie rozjechalo"
+
+Uwaga: podczas realizacji ekran „Zapisane” został zamieniony na arkusz
+„Dodaj do planu” (E4), żeby proces odkryj → wybierz → zaplanuj → idź był
+domknięty. „Zapisane” zostało jako zakładka w tab barze.
+
+======================================================================
+B. PROMPTY DO GENEROWANIA ZDJĘĆ (Figma AI, 1536×1024)
+======================================================================
+
+[IMG1] rynek – używane w: E1, E2, E5, E6, DS (karta i wiersz listy)
+"photorealistic photo of wroclaw market square (rynek) with the gothic old town hall and colorful tenement houses, golden hour, people walking, travel photo vibe, no text pls"
+
+[IMG2] ostrow – używane w: E1, E2, E3 (hero), E4, E5
+"photorealistic photo of ostrow tumski in wroclaw at blue hour, st john the baptist cathedral with the two spires, tumski bridge and gas lamps glowing, no text"
+
+[IMG3] hala – używane w: E1, E2
+"photorealistic photo of centennial hall (hala stulecia) in wroclaw with the pergola and the multimedia fountain, sunny day, blue sky, travel photo, no text"
+
+[IMG4] panorama – używane w: E1, E2, E5
+"photorealistic photo of the round rotunda of the raclawice panorama museum in wroclaw, green trees around, daytime, no text"
+
+[IMG5] japonski – używane w: E2
+"photorealistic photo of the japanese garden in szczytnicki park wroclaw, red wooden bridge over a pond, autumn maples, no text"
+
+[IMG6] krasnal – używane w: E1, E2, E5
+"photorealistic close up of a small bronze dwarf statue (krasnal) on a cobblestone street in wroclaw old town, shallow depth of field, no text"
+
+======================================================================
+C. ITERACJE I POPRAWKI
+Po każdym kroku był zrzut ekranu z Figmy, ocena i polecenie poprawki
+(pętla: generuj → zrzut → ocena → poprawka).
+======================================================================
+
+[I1] DS – "zacznij od zmiennych, kolory (light) i odstepy, do tego 16 stylow tekstu jak w ios (od large title 34/41 do caption 2 11/13, sf pro) i efekty glass/floating, glass/bar, shadow/card. secondary text przyciemnij do #6C6C70 bo inaczej nie przejdzie wcag aa"
+
+[I2] DS – "teraz komponenty: status bar (dark/light), home indicator, tab bar (4 warianty aktywnej zakladki), glass button, button (primary/tinted/gray), chip, category, section header, place row i featured card. ikony jako komponenty 24x24 zeby dalo sie je podmieniac (instance swap)"
+
+[I3] DS – "ej warianty tab bara na siebie nachodza a chip wszystko jest uciety, resize() chyba zresetowal auto layout na fixed, przywroc hug/auto"
+
+[I4] E1 – "zrob ekran odkrywaj, duzy tytul, wyszukiwarka, 4 kategorie, karuzela polecane na dzis, lista w poblizu i plywajacy tab bar"
+Poprawka: "ikony kategorii po podmianie sa czarne, przywroc im kolor akcentu. i tresc pod tab barem jest nieczytelna, dodaj gradient przy dolnej krawedzi"
+
+[I5] E2, E3 – "teraz lista zabytkow (filtry, 6 wierszy, separatory, plywajacy przycisk mapa) i szczegoly ostrowa tumskiego (zdjecie, 3 kafelki z infem, opis, grupa informacji, dolny pasek akcji)"
+Poprawka: "nie da sie wsadzic ikony do instancji przycisku, dodaj do buttona propsy show icon (boolean) i icon (instance swap)"
+
+[I6] E4, E5 – "arkusz dodaj do planu nad przyciemnionym E3 (wybor planu, dnia, pory dnia i jakas podpowiedz kontekstowa) i ekran planu z osia czasu"
+Poprawki: "przyciemnienie jest w 100% czarne a szklo w ogole nieprzezroczyste, bo przypiecie zmiennej gubi krycie farby, ustaw je jeszcze raz. segmented control ma 10px wysokosci, napraw. i tytuly na osi czasu sie ucinaja, wywal kolumne godzin i uchwyty, godzine wrzuc do opisu"
+
+[I7] E6 – "mapa: wektorowy plan miasta z odra, trasa (przebyta, biezaca, planowana), pinezki 1-4, lokalizacja usera i karta nawigacji nad tab barem"
+Poprawka: "halo lokalizacji jest nieprzezroczyste i zaslania trase, a etykieta rynek i ratusz wchodzi na pinezke 3, przesun ja na lewo"
+
+[I8] E5 – "segmented control miesza wybor dnia z akcja dodaj dzien, to lamie hig, zostaw same dni: sob 21 | nd 22 | pon 23"
+
+[I9] E1, E2 – "zielony status #248A3D ma kontrast 4,40:1, czyli ponizej aa dla 13pt, zmien na #1E7B34 (5,33:1)"
+
+[I10] E2, E5 – "wokol okraglych przyciskow na pasku sa uciete ostre cienie, wylacz clip content w kontenerach auto layoutu"
+
+[I11] Wszystkie – "dodaj interakcje w prototypie (kategoria → lista → szczegoly → arkusz → plan → mapa + przyciski wstecz) i ustaw punkt startowy flow"

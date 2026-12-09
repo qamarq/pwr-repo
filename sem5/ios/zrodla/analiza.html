@@ -1,0 +1,62 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>@page { size: A4; margin: 12mm 14mm 11mm; }
+body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; font-size: 9.4pt; line-height: 1.36; color: #111; }
+h1 { font-size: 17pt; margin: 0 0 2px; } .sub { color: #555; margin: 0 0 10px; font-size: 9.5pt; }
+h2 { font-size: 11.5pt; margin: 10px 0 4px; color: #C2410C; } p { margin: 0 0 6px; }
+ul { margin: 0 0 6px; padding-left: 16px; } li { margin: 0 0 3px; }
+table { border-collapse: collapse; width: 100%; font-size: 8.8pt; margin: 4px 0 8px; }
+th, td { border: 1px solid #ddd; padding: 4px 6px; vertical-align: top; text-align: left; } th { background: #f4f4f6; }
+.strip { display: flex; gap: 6px; margin: 6px 0 4px; } .strip figure { margin: 0; flex: 1; text-align: center; font-size: 7.5pt; color: #555; }
+.strip .phone { display:inline-block; width: 78%; background:#0b0b0c; padding: 1.6%; border-radius: 13%/6%; border: 0.4mm solid #9a9a9f; } .strip img { width: 100%; display:block; border-radius: 11%/5%; }
+code { font-size: 8.8pt; }</style></head><body>
+<h1>Analiza projektu UI: „Krasnal”, przewodnik po Wrocławiu (iOS)</h1>
+<p class="sub">Zadanie 1 · narzędzia: Claude Code (Claude Opus 5.5) + Figma MCP, Figma AI (zdjęcia) · projekt: https://www.figma.com/design/5IZMG2BV7N4hI4M5ovdZmV</p>
+<div class="strip">
+<figure><div class="phone"><img src="../ekrany/01-odkrywaj.png"></div><figcaption>E1</figcaption></figure><figure><div class="phone"><img src="../ekrany/02-zabytki-lista.png"></div><figcaption>E2</figcaption></figure><figure><div class="phone"><img src="../ekrany/03-szczegoly-ostrow-tumski.png"></div><figcaption>E3</figcaption></figure><figure><div class="phone"><img src="../ekrany/04-arkusz-dodaj-do-planu.png"></div><figcaption>E4</figcaption></figure><figure><div class="phone"><img src="../ekrany/05-plan-zwiedzania.png"></div><figcaption>E5</figcaption></figure><figure><div class="phone"><img src="../ekrany/06-mapa-trasa.png"></div><figcaption>E6</figcaption></figure>
+</div>
+
+<h2>1. Przebieg pracy</h2>
+<p>Model AI nie generował gotowych obrazków ekranów. Budował projekt w Figmie kodem Plugin API: najpierw zmienne kolorów i odstępów, 16 stylów tekstu iOS (SF Pro) oraz efekty, potem komponenty (tab bar, przyciski, chip, wiersz listy, karta, ikony z możliwością podmiany), a na końcu 6 ekranów 393×852 pt z instancji tych komponentów. Zdjęcia atrakcji wygenerowała Figma AI. Po każdym kroku powstawał zrzut ekranu, a model sam oceniał wynik i zlecał poprawki (lista w <code>prompts.txt</code>). Proces użytkownika wygląda tak: <b>Odkrywaj → Zabytki → Szczegóły → Dodaj do planu → Plan → Mapa</b>. W Figmie jest też klikalny prototyp z tym przepływem.</p>
+
+<h2>2. Mocne strony rezultatu</h2>
+<ul>
+<li><b>Spójność wizualna.</b> Wszystkie ekrany korzystają z tych samych tokenów (kolor akcentu #C2410C, tła i etykiety w stylu iOS), stylów tekstu i komponentów. Zmiana tokenu od razu zmienia wszystkie ekrany, co sprawdziło się przy poprawce koloru zielonego.</li>
+<li><b>Zgodność z HIG.</b> Duże tytuły, pływający tab bar w stylu Liquid Glass z 4 zakładkami (ikona i podpis), okrągłe przyciski 44×44 pt na pasku narzędzi, arkusz modalny z uchwytem i przyciskiem zamknięcia, segmented control, grupowane listy z nagłówkami sekcji i strzałkami, uwzględnione Dynamic Island i home indicator.</li>
+<li><b>Hierarchia i nawigacja.</b> Na listę i szczegóły wchodzi się w obrębie zakładki Odkrywaj, a Plan i Mapa to osobne zakładki z zaznaczeniem aktywnej. Zawsze widać drogę powrotu (przycisk wstecz albo zamknięcia).</li>
+<li><b>Kontekst zamiast formularza.</b> Arkusz E4 podpowiada porę dnia (zapalanie latarni o zmierzchu), a plan E5 pokazuje czas dojścia między punktami i bieżący przystanek („TERAZ”), który wraca w karcie nawigacji na E6.</li>
+</ul>
+
+<h2>3. Błędy AI zauważone w trakcie i wprowadzone poprawki</h2>
+<table><tr><th style="width:27%">Problem (ekran)</th><th style="width:38%">Przyczyna lub ograniczenie AI</th><th>Poprawka</th></tr>
+<tr><td>Warianty tab bara nachodziły na siebie, chip „Wszystko” był ucięty (DS)</td><td>Model nie przewidział, że <code>resize()</code> resetuje auto-layout. Kod działał bez błędu, a wynik wyglądał źle.</td><td>Przywrócenie rozmiaru „hug” po zmianie rozmiaru, kontrola zrzutem ekranu.</td></tr>
+<tr><td>Przyciemnienie pod arkuszem 100% czarne, „szkło” nieprzezroczyste (E2–E4, E6)</td><td>Przypięcie zmiennej koloru gubiło krycie farby. Model założył, że krycie się zachowa, i nie sprawdził tego.</td><td>Ponowne ustawienie krycia (40%, 80%, 92%) i poprawka funkcji pomocniczej.</td></tr>
+<tr><td>Ikony kategorii czarne zamiast w kolorze akcentu (E1)</td><td>Podmiana ikony w instancji zresetowała nadpisany kolor.</td><td>Ponowne pokolorowanie po podmianie.</td></tr>
+<tr><td>Nie dało się wstawić ikony do przycisku (E3)</td><td>Do instancji komponentu nie można dodawać warstw. Model próbował edytować instancję jak zwykłą ramkę.</td><td>Do komponentu Button doszły właściwości <i>Show Icon</i> i <i>Icon</i>.</td></tr>
+<tr><td>Segmented control o wysokości 10 px, tekst się nakładał (E4, E5)</td><td>Ten sam problem z auto-layoutem co wyżej. Model powtórzył błąd, mimo że naprawił go wcześniej.</td><td>Wysokość „hug”.</td></tr>
+<tr><td>Tytuły na osi czasu ucięte („Panorama Racła…”) (E5)</td><td>Model nie policzył szerokości: kolumna godzin, znacznik i uchwyt zostawiały na tytuł ok. 150 pt.</td><td>Godzina przeniesiona do opisu, usunięte uchwyty, ok. 230 pt na tytuł.</td></tr>
+<tr><td>Segmented control łączył wybór dnia z akcją „Dodaj dzień” (E5)</td><td>Błąd wzorca: w HIG segmented control służy do wyboru jednej z równorzędnych opcji, a nie do wywołania akcji.</td><td>Same dni: Sob, Nd, Pon.</td></tr>
+<tr><td>Zielony status 4,40:1, poniżej WCAG AA (E1, E2)</td><td>Model wybrał kolor „na oko”. Problem wyszedł dopiero przy liczeniu kontrastu.</td><td>Token <code>status/open</code> zmieniony na #1E7B34 (5,33:1). Szary tekst ustawiony od początku na #6C6C70 (5,23:1 zamiast 3,44:1 dla systemowego #8A8A8E).</td></tr>
+<tr><td>Halo lokalizacji zasłaniało trasę, etykieta pinezki zasłaniała punkt 3 (E6)</td><td>Model rozmieszczał elementy na sztywnych współrzędnych, bez sprawdzania kolizji.</td><td>Krycie halo 18%, etykieta przeniesiona na lewo.</td></tr>
+<tr><td>Ostre, ucięte cienie wokół okrągłych przycisków na pasku narzędzi (E2, E5)</td><td>Kontenery auto-layout domyślnie przycinają zawartość. Model tego nie wyłączył, a w małym podglądzie problem był ledwo widoczny.</td><td>Wyłączenie przycinania w kontenerach (124 ramki).</td></tr>
+</table>
+
+<h2>4. Ograniczenia AI, których nie da się w pełni naprawić</h2>
+<ul>
+<li><b>Treść może być zmyślona.</b> Ceny, godziny otwarcia i liczby (np. „bilet 45 zł”, „Ogród Japoński – otwarcie 9:00”) wymyślił model. Ogród Japoński jest zimą sezonowo zamknięty, więc w listopadzie ten wiersz byłby mylący. Przed wdrożeniem trzeba podłączyć zweryfikowane dane.</li>
+<li><b>Zdjęcia AI nie są prawdziwymi zdjęciami.</b> Ogólnie wyglądają przekonująco, ale szczegóły architektury (proporcje wieży ratusza, układ kamienic) nie zgadzają się z rzeczywistością. W aplikacji przewodnikowej to wprowadza w błąd, więc trzeba je zastąpić licencjonowanymi zdjęciami.</li>
+<li><b>Liquid Glass tylko w przybliżeniu.</b> Statyczna Figma nie odda załamania światła ani dynamicznego dopasowania koloru. Zastosowano rozmycie tła i półprzezroczystość. Nie użyto oficjalnego Apple iOS UI Kit (wymaga akceptacji licencji), więc komponenty są własnym przybliżeniem iOS.</li>
+<li><b>Mapa jest ilustracją</b>, a nie MapKit: geografia jest umowna, a odległości nie odpowiadają skali.</li>
+<li><b>AI nie widzi swojego wyniku bez zrzutu.</b> Każdy błąd z tabeli wyżej wyszedł dopiero po zrzucie ekranu, bo kod wykonywał się bez błędów. Bez weryfikacji przez człowieka (albo przez zrzut) takie błędy przechodzą niezauważone.</li>
+</ul>
+
+<h2>5. Pozostałe problemy z użytecznością (do następnej iteracji)</h2>
+<ul>
+<li>Chipy filtrów mają 36 pt wysokości, mniej niż zalecane w HIG 44 pt. Trzeba powiększyć obszar dotyku poza widoczny kształt.</li>
+<li>Pływające przyciski („Mapa” na E2, „Rozpocznij trasę” na E5) zasłaniają część listy. Lista potrzebuje dolnego wcięcia (content inset), żeby ostatni element dało się przewinąć ponad przycisk.</li>
+<li>Nie ma trybu ciemnego ani podglądu Dynamic Type (większe czcionki). Tokeny są na to przygotowane (kolekcja z trybem Light), ale tryb Dark nie został zaprojektowany.</li>
+<li>Szare chevrony i pinezka „odwiedzone” (#AEAEB2, 2,21:1) mają niski kontrast. To zgodne z iOS, ale słabe dla osób słabowidzących.</li>
+<li>Arkusz E4 zawiera dużo decyzji naraz (plan, dzień, pora). Domyślne wartości są ustawione, ale warto przetestować wersję w jednym kroku („Dodaj do dzisiejszego planu”).</li>
+</ul>
+
+<h2>6. Wnioski</h2>
+<p>AI bardzo przyspieszyło pracę: design system, komponenty i 6 spójnych ekranów powstały w kilkanaście minut, a wynik to edytowalny plik Figma, a nie płaski obraz. Pierwsza wersja miała jednak 10 błędów, w tym 2 problemy z wzorcami iOS i dostępnością, których model sam nie wychwycił, dopóki nie miał zrzutu ekranu i jawnego kryterium (kontrast, HIG). AI najlepiej sprawdza się jako szybki wykonawca. Decyzje o wzorcach, dostępności i prawdziwości treści musi kontrolować człowiek.</p>
+</body></html>
