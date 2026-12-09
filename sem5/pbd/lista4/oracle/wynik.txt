@@ -1,0 +1,182 @@
+ZAD. 1
+
+FUNKCJA    Banda CZARNI RYCERZE Banda BIALI LOWCY
+---------- -------------------- -----------------
+BANDZIOR                     93                88
+DZIELCZY
+KOT                                            43
+LAPACZ                       56
+LOWCZY                      132                61
+MILUSIA                      52                55
+ZAD. 2
+
+FUNKCJA    P Banda CZARNI RYCERZE        Ile Banda BIALI LOWCY        Ile
+---------- - -------------------- ---------- ----------------- ----------
+BANDZIOR   M                   93          1                88          1
+DZIELCZY   M
+KOT        D
+KOT        M                                                43          1
+LAPACZ     D
+LAPACZ     M                   56          1
+LOWCZY     D                   65          1                61          1
+LOWCZY     M                   67          1
+MILUSIA    D                   52          1                55          1
+ZAD. 3
+
+FUNKCJA          KOTY      RAZEM    SREDNIA
+---------- ---------- ---------- ----------
+BANDZIOR            2        181       90.5
+DZIELCZY            1         50         50
+HONOROWA            0          0
+KOT                 3        123         41
+LAPACZ              3        158    52.6667
+LOWCZY              4        258       64.5
+MILUSIA             4        243      60.75
+SZEFUNIO            1        136        136
+ZAD. 3a
+
+FUNKCJA          KOTY      RAZEM    SREDNIA
+---------- ---------- ---------- ----------
+BANDZIOR            2        181       90.5
+DZIELCZY            1         50         50
+HONOROWA            1
+KOT                 3        123         41
+LAPACZ              3        158    52.6667
+LOWCZY              4        258       64.5
+MILUSIA             4        243      60.75
+SZEFUNIO            1        136        136
+ZAD. 4
+
+IMIE            POLUJE OD
+--------------- ----------
+MELA            2008-11-01
+KSAWERY         2008-07-12
+BELA            2008-02-01
+PUNIA           2008-01-01
+PUCEK           2006-10-15
+RUDA            2006-09-17
+BOLEK           2006-08-15
+ZUZIA           2006-07-21
+KOREK           2004-03-16
+CHYTRY          2002-05-05
+MRUCZEK         2002-01-01
+ZAD. 5
+
+  NR_BANDY NAZWA                PSEUDO               ZJADA
+---------- -------------------- --------------- ----------
+         1 SZEFOSTWO            TYGRYS                 136
+         1 SZEFOSTWO            LOLA                    72
+         2 CZARNI RYCERZE       LYSY                    93
+         2 CZARNI RYCERZE       PLACEK                  67
+         3 BIALI LOWCY          ZOMBI                   88
+         3 BIALI LOWCY          KURKA                   61
+         4 LACIACI MYSLIWI      RAFA                    65
+         4 LACIACI MYSLIWI      DAMA                    51
+         5 ROCKERSI
+ZAD. 6
+
+FUNKCJA    PSEUDO               ZJADA OCENA
+---------- --------------- ---------- ---------------
+BANDZIOR   LYSY                    93 POWYZEJ WIDELEK
+DZIELCZY   BOLEK                   50 W WIDELKACH
+HONOROWA
+KOT        ZERO                    43 W WIDELKACH
+LAPACZ     RURA                    56 W WIDELKACH
+LOWCZY     PLACEK                  67 W WIDELKACH
+MILUSIA    LOLA                    72 POWYZEJ WIDELEK
+SZEFUNIO   TYGRYS                 136 POWYZEJ WIDELEK
+ZAD. 7
+
+ROK              LICZBA WSTAPIEN
+---------------- ---------------
+2002                           2
+2009                           2
+2010                           2
+2011                           2
+Srednia                2.5714286
+2006                           4
+ZAD. 8
+
+IMIE            WSTAPIL DO STADKA
+--------------- ----------------- --------------------------------------------------
+BARI            2009-09-01        <--- NAJMLODSZY STAZEM W BANDZIE CZARNI RYCERZE
+BELA            2008-02-01
+BOLEK           2006-08-15
+CHYTRY          2002-05-05
+DUDEK           2011-05-15        <--- NAJMLODSZY STAZEM W BANDZIE LACIACI MYSLIWI
+JACEK           2008-12-01
+KOREK           2004-03-16        <--- NAJSTARSZY STAZEM W BANDZIE BIALI LOWCY
+KSAWERY         2008-07-12
+LATKA           2011-01-01
+LUCEK           2010-03-01
+MELA            2008-11-01
+MICKA           2009-10-14        <--- NAJMLODSZY STAZEM W BANDZIE SZEFOSTWO
+MRUCZEK         2002-01-01        <--- NAJSTARSZY STAZEM W BANDZIE SZEFOSTWO
+PUCEK           2006-10-15        <--- NAJSTARSZY STAZEM W BANDZIE LACIACI MYSLIWI
+PUNIA           2008-01-01
+RUDA            2006-09-17
+SONIA           2010-11-18        <--- NAJMLODSZY STAZEM W BANDZIE BIALI LOWCY
+ZUZIA           2006-07-21        <--- NAJSTARSZY STAZEM W BANDZIE CZARNI RYCERZE
+ZAD. 9
+
+Do przeczolgania Nazwa bandy
+---------------- --------------------
+LASKA            CZARNI RYCERZE
+PLACEK           CZARNI RYCERZE
+RURA             CZARNI RYCERZE
+SZYBKA           CZARNI RYCERZE
+BOLEK            SZEFOSTWO
+ZAD. 10
+
+Funkcja    Srednio najw. i najm. myszy
+---------- ---------------------------
+KOT                                 41
+BANDZIOR                            91
+ZAD. 11a
+
+IMIE                 ZJADA   NR BANDY SREDNIA BANDY
+--------------- ---------- ---------- -------------
+DUDEK                   40          4     49.40
+LUCEK                   43          3     61.75
+BARI                    56          2     66.60
+CHYTRY                  50          1     80.50
+ZAD. 11b
+
+IMIE                 ZJADA   NR BANDY SREDNIA BANDY
+--------------- ---------- ---------- -------------
+DUDEK                   40          4     49.40
+LUCEK                   43          3     61.75
+BARI                    56          2     66.60
+CHYTRY                  50          1     80.50
+ZAD. 11c
+
+IMIE                 ZJADA   NR BANDY SREDNIA BANDY
+--------------- ---------- ---------- -------------
+DUDEK                   40          4     49.40
+LUCEK                   43          3     61.75
+BARI                    56          2     66.60
+CHYTRY                  50          1     80.50
+ZAD. 12a
+
+NAZWA BANDY          PLEC         ILE   SZEFUNIO   BANDZIOR     LOWCZY     LAPACZ        KOT    MILUSIA   DZIELCZY       SUMA
+-------------------- ----- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+BIALI LOWCY          Kotka          2          0          0         61          0          0         55          0        116
+                     Kocor          2          0         88          0          0         43          0          0        131
+CZARNI RYCERZE       Kotka          2          0          0         65          0          0         52          0        117
+                     Kocor          3          0         93         67         56          0          0          0        216
+LACIACI MYSLIWI      Kotka          2          0          0          0         51         40          0          0         91
+                     Kocor          3          0          0         65         51         40          0          0        156
+SZEFOSTWO            Kotka          2          0          0          0          0          0        136          0        136
+                     Kocor          2        136          0          0          0          0          0         50        186
+ZAD. 12b
+
+NAZWA BANDY          PLEC         ILE   SZEFUNIO   BANDZIOR     LOWCZY     LAPACZ        KOT    MILUSIA   DZIELCZY       SUMA
+-------------------- ----- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+BIALI LOWCY          Kotka          2          0          0         61          0          0         55          0        116
+                     Kocor          2          0         88          0          0         43          0          0        131
+CZARNI RYCERZE       Kotka          2          0          0         65          0          0         52          0        117
+                     Kocor          3          0         93         67         56          0          0          0        216
+LACIACI MYSLIWI      Kotka          2          0          0          0         51         40          0          0         91
+                     Kocor          3          0          0         65         51         40          0          0        156
+SZEFOSTWO            Kotka          2          0          0          0          0          0        136          0        136
+                     Kocor          2        136          0          0          0          0          0         50        186
