@@ -1,0 +1,372 @@
+SET
+ZAD. 1
+ Zadziorne kotki 
+-----------------
+ LASKA
+ DAMA
+ UCHO
+(3 rows)
+
+ZAD. 2
+ Poziom | Pseudonim | Funkcja  | Nr bandy 
+--------+-----------+----------+----------
+      1 | LYSY      | BANDZIOR |        2
+      2 | PLACEK    | LOWCZY   |        2
+      2 | RURA      | LAPACZ   |        2
+      1 | ZOMBI     | BANDZIOR |        3
+      3 | ZERO      | KOT      |        3
+(5 rows)
+
+ZAD. 3
+       Hierarchia        |  Pseudo szefa   | Funkcja  
+-------------------------+-----------------+----------
+ 0               MRUCZEK | Sam sobie panem | SZEFUNIO
+ ===>1           MICKA   | TYGRYS          | MILUSIA
+ ===>1           BOLEK   | TYGRYS          | BANDZIOR
+ ===>===>2       BELA    | LYSY            | MILUSIA
+ ===>1           RUDA    | TYGRYS          | MILUSIA
+ ===>1           KOREK   | TYGRYS          | BANDZIOR
+ ===>===>2       SONIA   | ZOMBI           | MILUSIA
+(7 rows)
+
+ZAD. 4
+ Pseudonim |  Nazwa bandy   
+-----------+----------------
+ LASKA     | CZARNI RYCERZE
+ PLACEK    | CZARNI RYCERZE
+ RURA      | CZARNI RYCERZE
+ SZYBKA    | CZARNI RYCERZE
+ BOLEK     | SZEFOSTWO
+(5 rows)
+
+ZAD. 5
+CREATE VIEW
+   nazwa_bandy   | sre_spoz | max_spoz | min_spoz | koty | koty_z_dod 
+-----------------+----------+----------+----------+------+------------
+ SZEFOSTWO       |    50.00 |      103 |       22 |    4 |          3
+ LACIACI MYSLIWI |    49.40 |       65 |       40 |    5 |          0
+ CZARNI RYCERZE  |    56.80 |       72 |       24 |    5 |          2
+ BIALI LOWCY     |    49.75 |       75 |       20 |    4 |          2
+(4 rows)
+
+Podaj pseudonim:  PSEUDONIM | IMIE  | FUNKCJA | ZJADA | GRANICE SPOZYCIA |  LOWI OD   
+-----------+-------+---------+-------+------------------+------------
+ PLACEK    | JACEK | LOWCZY  |    67 | OD 24 DO 72      | 2008-12-01
+(1 row)
+
+ZAD. 6
+Prosze podac wartosc dla n: ZAD. 6a
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ SZYBKA |    65
+ RAFA   |    65
+(7 rows)
+
+ZAD. 6b
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ SZYBKA |    65
+ RAFA   |    65
+(7 rows)
+
+ZAD. 6c
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ RAFA   |    65
+ SZYBKA |    65
+(7 rows)
+
+ZAD. 6d
+ PSEUDO | ZJADA 
+--------+-------
+ TYGRYS |   136
+ LYSY   |    93
+ ZOMBI  |    88
+ LOLA   |    72
+ PLACEK |    67
+ SZYBKA |    65
+ RAFA   |    65
+(7 rows)
+
+ZAD. 7
+CREATE VIEW
+      nazwa      | szefunio | bandzior | lowczy | lapacz | kot | milusia | dzielczy | honorowa 
+-----------------+----------+----------+--------+--------+-----+---------+----------+----------
+ BIALI LOWCY     |          |       88 |     61 |        |  43 |      55 |          |         
+ CZARNI RYCERZE  |          |       93 |    132 |     56 |     |      52 |          |         
+ LACIACI MYSLIWI |          |          |     65 |    102 |  80 |         |          |         
+ ROCKERSI        |          |          |        |        |     |         |          |         
+ SZEFOSTWO       |      136 |          |        |        |     |     136 |       50 |         
+(5 rows)
+
+ZAD. 8
+      NAZWA      | FUNKCJA  | ZJADA 
+-----------------+----------+-------
+ BIALI LOWCY     | BANDZIOR |    88
+ BIALI LOWCY     | KOT      |    43
+ BIALI LOWCY     | LOWCZY   |    61
+ BIALI LOWCY     | MILUSIA  |    55
+ CZARNI RYCERZE  | BANDZIOR |    93
+ CZARNI RYCERZE  | LAPACZ   |    56
+ CZARNI RYCERZE  | LOWCZY   |   132
+ CZARNI RYCERZE  | MILUSIA  |    52
+ LACIACI MYSLIWI | KOT      |    80
+ LACIACI MYSLIWI | LAPACZ   |   102
+ LACIACI MYSLIWI | LOWCZY   |    65
+ SZEFOSTWO       | DZIELCZY |    50
+ SZEFOSTWO       | MILUSIA  |   136
+ SZEFOSTWO       | SZEFUNIO |   136
+(14 rows)
+
+ZAD. 8 - z wartosciami NULL
+ LICZBA WIERSZY 
+----------------
+             40
+(1 row)
+
+ZAD. 9
+CREATE VIEW
+ pseudo |  imie   | funkcja  | przydzial_myszy | myszy_extra | w_stadku_od 
+--------+---------+----------+-----------------+-------------+-------------
+ BOLEK  | CHYTRY  | DZIELCZY |              50 |             | 2002-05-05
+ LOLA   | MICKA   | MILUSIA  |              25 |          47 | 2009-10-14
+ MALA   | RUDA    | MILUSIA  |              22 |          42 | 2006-09-17
+ TYGRYS | MRUCZEK | SZEFUNIO |             103 |          33 | 2002-01-01
+(4 rows)
+
+BEGIN
+UPDATE 1
+INSERT 0 1
+DELETE 1
+ pseudo |  imie   | funkcja  | przydzial_myszy | myszy_extra | w_stadku_od 
+--------+---------+----------+-----------------+-------------+-------------
+ BOLEK  | CHYTRY  | DZIELCZY |              50 |             | 2002-05-05
+ FELUS  | FELIKS  | KOT      |              45 |             | 2012-02-02
+ MALA   | RUDA    | MILUSIA  |              22 |          42 | 2006-09-17
+ TYGRYS | MRUCZEK | SZEFUNIO |             120 |          33 | 2002-01-01
+(4 rows)
+
+ROLLBACK
+ pseudo |  imie   | funkcja  | przydzial_myszy | myszy_extra | w_stadku_od 
+--------+---------+----------+-----------------+-------------+-------------
+ BOLEK  | CHYTRY  | DZIELCZY |              50 |             | 2002-05-05
+ LOLA   | MICKA   | MILUSIA  |              25 |          47 | 2009-10-14
+ MALA   | RUDA    | MILUSIA  |              22 |          42 | 2006-09-17
+ TYGRYS | MRUCZEK | SZEFUNIO |             103 |          33 | 2002-01-01
+(4 rows)
+
+ZAD. 9 - WITH CHECK OPTION
+BEGIN
+psql:/pbd/lista5/postgres/zadania_psql.sql:170: ERROR:  new row violates check option for view "v_szefostwo"
+DETAIL:  Failing row contains (CHYTRY, M, BOLEK, DZIELCZY, TYGRYS, 2002-05-05, 50, null, 2).
+psql:/pbd/lista5/postgres/zadania_psql.sql:171: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+ZAD. 10
+   NAZWA_BANDY   |  FUNKCJA  | ZJADA | GR_BANDY | GR_FUNKCJI 
+-----------------+-----------+-------+----------+------------
+ BIALI LOWCY     | BANDZIOR  |    88 |        0 |          0
+ BIALI LOWCY     | KOT       |    43 |        0 |          0
+ BIALI LOWCY     | LOWCZY    |    61 |        0 |          0
+ BIALI LOWCY     | MILUSIA   |    55 |        0 |          0
+ BIALI LOWCY     | WSZYSTKIE |   247 |        0 |          1
+ CZARNI RYCERZE  | BANDZIOR  |    93 |        0 |          0
+ CZARNI RYCERZE  | LAPACZ    |    56 |        0 |          0
+ CZARNI RYCERZE  | LOWCZY    |   132 |        0 |          0
+ CZARNI RYCERZE  | MILUSIA   |    52 |        0 |          0
+ CZARNI RYCERZE  | WSZYSTKIE |   333 |        0 |          1
+ LACIACI MYSLIWI | KOT       |    80 |        0 |          0
+ LACIACI MYSLIWI | LAPACZ    |   102 |        0 |          0
+ LACIACI MYSLIWI | LOWCZY    |    65 |        0 |          0
+ LACIACI MYSLIWI | WSZYSTKIE |   247 |        0 |          1
+ SZEFOSTWO       | DZIELCZY  |    50 |        0 |          0
+ SZEFOSTWO       | MILUSIA   |   136 |        0 |          0
+ SZEFOSTWO       | SZEFUNIO  |   136 |        0 |          0
+ SZEFOSTWO       | WSZYSTKIE |   322 |        0 |          1
+ CALE STADO      | WSZYSTKIE |  1149 |        1 |          1
+(19 rows)
+
+ZAD. 11
+      NAZWA      |               SKLAD               
+-----------------+-----------------------------------
+ BIALI LOWCY     | KURKA, PUSZYSTA, ZERO, ZOMBI
+ CZARNI RYCERZE  | LASKA, LYSY, PLACEK, RURA, SZYBKA
+ LACIACI MYSLIWI | DAMA, MALY, MAN, RAFA, UCHO
+ ROCKERSI        | BRAK
+ SZEFOSTWO       | BOLEK, LOLA, MALA, TYGRYS
+(5 rows)
+
+ZAD. 12 - NTILE
+ KWARTYL |  PSEUDO  | ZJADA 
+---------+----------+-------
+       1 | TYGRYS   |   136
+       1 | LYSY     |    93
+       1 | ZOMBI    |    88
+       1 | LOLA     |    72
+       1 | PLACEK   |    67
+       2 | RAFA     |    65
+       2 | SZYBKA   |    65
+       2 | MALA     |    64
+       2 | KURKA    |    61
+       2 | RURA     |    56
+       3 | PUSZYSTA |    55
+       3 | LASKA    |    52
+       3 | DAMA     |    51
+       3 | MAN      |    51
+       4 | BOLEK    |    50
+       4 | ZERO     |    43
+       4 | MALY     |    40
+       4 | UCHO     |    40
+(18 rows)
+
+ZAD. 12 - PERCENT_RANK
+ KWARTYL |  PSEUDO  | ZJADA 
+---------+----------+-------
+       1 | TYGRYS   |   136
+       1 | LYSY     |    93
+       1 | ZOMBI    |    88
+       1 | LOLA     |    72
+       1 | PLACEK   |    67
+       2 | RAFA     |    65
+       2 | SZYBKA   |    65
+       2 | MALA     |    64
+       2 | KURKA    |    61
+       3 | RURA     |    56
+       3 | PUSZYSTA |    55
+       3 | LASKA    |    52
+       3 | DAMA     |    51
+       3 | MAN      |    51
+       4 | BOLEK    |    50
+       4 | ZERO     |    43
+       4 | MALY     |    40
+       4 | UCHO     |    40
+(18 rows)
+
+ZAD. 13
+   IMIE_WROGA   | GATUNEK  | Z_KOCURAMI | Z_KOTKAMI 
+----------------+----------+------------+-----------
+ BAZYLI         | KOGUT    | T          | 
+ BETHOVEN       | PIES     | T          | 
+ BUREK          | PIES     |            | T
+ CHYTRUSEK      | LIS      | T          | T
+ DZIKI BILL     | PIES     | T          | T
+ GLUPIA ZOSKA   | CZLOWIEK |            | T
+ KAZIO          | CZLOWIEK | T          | T
+ REKSIO         | PIES     | T          | 
+ SMUKLA         | SOSNA    |            | T
+ SWAWOLNY DYZIO | CZLOWIEK | T          | T
+(10 rows)
+
+ZAD. 13 - wrogowie wspolni
+   IMIE_WROGA   
+----------------
+ CHYTRUSEK
+ DZIKI BILL
+ KAZIO
+ SWAWOLNY DYZIO
+(4 rows)
+
+ZAD. 14a
+ POLROCZE |  PSEUDO  | ZJADA 
+----------+----------+-------
+ 2002 H1  | TYGRYS   |   136
+ 2002 H1  | BOLEK    |    50
+ 2004 H1  | ZOMBI    |    88
+ 2006 H2  | LYSY     |    93
+ 2006 H2  | RAFA     |    65
+ 2006 H2  | SZYBKA   |    65
+ 2008 H1  | KURKA    |    61
+ 2008 H1  | LASKA    |    52
+ 2008 H2  | PLACEK   |    67
+ 2008 H2  | MAN      |    51
+ 2008 H2  | DAMA     |    51
+ 2009 H2  | LOLA     |    72
+ 2009 H2  | RURA     |    56
+ 2010 H1  | ZERO     |    43
+ 2010 H2  | PUSZYSTA |    55
+ 2011 H1  | MALY     |    40
+ 2011 H1  | UCHO     |    40
+(17 rows)
+
+ZAD. 14b
+ POLROCZE |  PSEUDO  | ZJADA 
+----------+----------+-------
+ 2002 H1  | TYGRYS   |   136
+ 2002 H1  | BOLEK    |    50
+ 2004 H1  | ZOMBI    |    88
+ 2006 H2  | LYSY     |    93
+ 2006 H2  | RAFA     |    65
+ 2006 H2  | SZYBKA   |    65
+ 2008 H1  | KURKA    |    61
+ 2008 H1  | LASKA    |    52
+ 2008 H2  | PLACEK   |    67
+ 2008 H2  | MAN      |    51
+ 2008 H2  | DAMA     |    51
+ 2009 H2  | LOLA     |    72
+ 2009 H2  | RURA     |    56
+ 2010 H1  | ZERO     |    43
+ 2010 H2  | PUSZYSTA |    55
+ 2011 H1  | MALY     |    40
+ 2011 H1  | UCHO     |    40
+(17 rows)
+
+ZAD. 15
+ NR_BANDY | KWARTAL |  PSEUDO  | W_STADKU_OD | ZJADA | NARASTAJACO 
+----------+---------+----------+-------------+-------+-------------
+        1 | 2002 Q1 | TYGRYS   | 2002-01-01  |   136 |         136
+        1 | 2002 Q2 | BOLEK    | 2002-05-05  |    50 |          50
+        1 | 2006 Q3 | MALA     | 2006-09-17  |    64 |          64
+        1 | 2009 Q4 | LOLA     | 2009-10-14  |    72 |          72
+        2 | 2006 Q3 | SZYBKA   | 2006-07-21  |    65 |          65
+        2 | 2006 Q3 | LYSY     | 2006-08-15  |    93 |         158
+        2 | 2008 Q1 | LASKA    | 2008-02-01  |    52 |          52
+        2 | 2008 Q4 | PLACEK   | 2008-12-01  |    67 |          67
+        2 | 2009 Q3 | RURA     | 2009-09-01  |    56 |          56
+        3 | 2004 Q1 | ZOMBI    | 2004-03-16  |    88 |          88
+        3 | 2008 Q1 | KURKA    | 2008-01-01  |    61 |          61
+        3 | 2010 Q1 | ZERO     | 2010-03-01  |    43 |          43
+        3 | 2010 Q4 | PUSZYSTA | 2010-11-18  |    55 |          55
+        4 | 2006 Q4 | RAFA     | 2006-10-15  |    65 |          65
+        4 | 2008 Q3 | MAN      | 2008-07-12  |    51 |          51
+        4 | 2008 Q4 | DAMA     | 2008-11-01  |    51 |          51
+        4 | 2011 Q1 | UCHO     | 2011-01-01  |    40 |          40
+        4 | 2011 Q2 | MALY     | 2011-05-15  |    40 |          40
+(18 rows)
+
+ZAD. 16
+ FUNKCJA  |  PSEUDO  | W_STADKU_OD | ZJADA | SREDNIA_365 
+----------+----------+-------------+-------+-------------
+ BANDZIOR | ZOMBI    | 2004-03-16  |    88 |       88.00
+ BANDZIOR | LYSY     | 2006-08-15  |    93 |       93.00
+ DZIELCZY | BOLEK    | 2002-05-05  |    50 |       50.00
+ KOT      | ZERO     | 2010-03-01  |    43 |       43.00
+ KOT      | UCHO     | 2011-01-01  |    40 |       41.50
+ KOT      | MALY     | 2011-05-15  |    40 |       40.00
+ LAPACZ   | MAN      | 2008-07-12  |    51 |       51.00
+ LAPACZ   | DAMA     | 2008-11-01  |    51 |       51.00
+ LAPACZ   | RURA     | 2009-09-01  |    56 |       53.50
+ LOWCZY   | SZYBKA   | 2006-07-21  |    65 |       65.00
+ LOWCZY   | RAFA     | 2006-10-15  |    65 |       65.00
+ LOWCZY   | KURKA    | 2008-01-01  |    61 |       61.00
+ LOWCZY   | PLACEK   | 2008-12-01  |    67 |       64.00
+ MILUSIA  | MALA     | 2006-09-17  |    64 |       64.00
+ MILUSIA  | LASKA    | 2008-02-01  |    52 |       52.00
+ MILUSIA  | LOLA     | 2009-10-14  |    72 |       72.00
+ MILUSIA  | PUSZYSTA | 2010-11-18  |    55 |       55.00
+ SZEFUNIO | TYGRYS   | 2002-01-01  |   136 |      136.00
+(18 rows)
+
