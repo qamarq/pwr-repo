@@ -5,3 +5,5 @@ sem2/aisd-cw/.idea/misc.xml
 __pycache__
 sem5/po/materialy/
 sem5/po/~$*
+.env
+env.txt
