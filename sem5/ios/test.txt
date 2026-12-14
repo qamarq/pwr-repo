@@ -1,0 +1,1 @@
+curl.exe -X POST https://cms-test.w.kamilmarczak.pl/about --data-urlencode "msg=msg@" --data-urlencode "who=test"
