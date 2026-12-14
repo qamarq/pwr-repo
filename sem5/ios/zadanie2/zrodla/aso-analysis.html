@@ -1,0 +1,63 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><style>@page{size:A4;margin:13mm 14mm 12mm}
+body{font-family:-apple-system,"SF Pro Text","Helvetica Neue",Arial,sans-serif;font-size:9.4pt;line-height:1.38;color:#111}
+h1{font-size:18pt;margin:0 0 2px}.sub{color:#555;margin:0 0 10px;font-size:9.4pt}
+h2{font-size:12.5pt;margin:14px 0 5px;color:#C2410C;break-after:avoid}h3{font-size:10.2pt;margin:10px 0 4px;break-after:avoid}
+p{margin:0 0 6px}ul{margin:0 0 6px;padding-left:16px}li{margin:0 0 3px}
+table{border-collapse:collapse;width:100%;font-size:8.6pt;margin:4px 0 8px;break-inside:auto}tr{break-inside:avoid}
+th,td{border:1px solid #ddd;padding:4px 6px;vertical-align:top;text-align:left}th{background:#f4f4f6}
+code,.mono{font-family:"SF Mono",Menlo,monospace;font-size:8.4pt}
+.box{background:#FFF4EC;border:1px solid #F6D2BC;border-radius:8px;padding:8px 10px;margin:6px 0 8px}
+.desc{white-space:pre-wrap;font-size:8.5pt;background:#fafafa;border:1px solid #e5e5e5;border-radius:6px;padding:8px 10px}
+.shots{display:flex;gap:5px;margin:6px 0}.shots figure{margin:0;flex:1;text-align:center;font-size:7.2pt;color:#444}.shots img{width:100%;border-radius:4px;border:1px solid #e3e3e3}
+.ok{color:#1E7B34;font-weight:600}.note{color:#666;font-size:8.4pt}.pb{break-before:page}</style></head><body>
+<h1>Krasnal: analiza ASO</h1>
+<p class="sub">Zadanie 2 · dobre praktyki, dobór słów kluczowych, dalsza optymalizacja i pomiar · sklep App Store Polska · dane z 14.12.2026</p>
+
+<h2>1. Zastosowane dobre praktyki</h2>
+<table><tr><th style="width:30%">Praktyka</th><th>Jak zastosowano</th></tr>
+<tr><td>Najważniejsze frazy w nazwie i podtytule</td><td>Nazwa i podtytuł są indeksowane najsilniej, więc trafiły tam „przewodnik”, „Wrocław”, „zwiedzanie”, „plan”, „trasy”, „mapa”. Marka „Krasnal” jest na początku, żeby nazwa była rozpoznawalna.</td></tr>
+<tr><td>Bez powtórzeń między polami</td><td>Słowo liczy się raz, niezależnie od pola. Pole keywords (99/100 B) ma tylko słowa, których nie ma w nazwie ani podtytule.</td></tr>
+<tr><td>Format pola keywords</td><td>Przecinki bez spacji, bez nazw konkurencji (zakaz Apple), bez słów krótszych niż 3 znaki, obie formy tam, gdzie obie są szukane („krasnale” i „krasnali”).</td></tr>
+<tr><td>Bez polskich znaków w keywords</td><td>Wyszukiwanie „wroclaw” i „wrocław” w App Store PL zwraca te same aplikacje, więc wyszukiwarka normalizuje znaki diakrytyczne. Litery ł, ó, ż zajmują 2 bajty w UTF-8, więc ich pominięcie oszczędza miejsce.</td></tr>
+<tr><td>Opis pisany dla ludzi</td><td>App Store nie indeksuje opisu, więc nie ma w nim upychania słów kluczowych. Pierwsze dwa zdania, widoczne przed „więcej”, mówią, dla kogo jest aplikacja i jaki problem rozwiązuje.</td></tr>
+<tr><td>Tekst promocyjny jako kanał sezonowy</td><td>170 znaków nad opisem, zmienialne bez nowej wersji aplikacji, np. w grudniu jarmark świąteczny, latem wieczorne spacery.</td></tr>
+<tr><td>Pierwsze 3 grafiki mówią najwięcej</td><td>W wynikach wyszukiwania widać 3 pierwsze grafiki. Pokazują wyróżnik (plan dnia), sposób użycia (mapa) i odkrywanie miejsc. Podpisy mają maks. 2 linie dużą czcionką, żeby dało się je przeczytać na miniaturze.</td></tr>
+<tr><td>Spójna seria i lokalizacja</td><td>Ikona, tła grafik i UI w kolorze #C2410C, podpisy po polsku w sklepie PL.</td></tr>
+<tr><td>Prawdziwe metadane (App Review 2.3)</td><td>Grafiki to niezmienione ekrany z projektu. Teksty nie obiecują audioprzewodnika, trybu offline ani liczby krasnali, bo projekt ich nie zawiera.</td></tr></table>
+
+<h2>2. Dobór słów kluczowych</h2>
+<p>Źródła: podpowiedzi wyszukiwarki App Store PL (to, co system proponuje po wpisaniu początku frazy, czyli realne zapytania użytkowników) oraz wyniki wyszukiwania iTunes Search API dla sklepu PL (siła konkurencji). Te dane nie podają wolumenu wyszukiwań, więc popularność trzeba potwierdzić w Apple Search Ads (wskaźnik popularności fraz).</p>
+<table><tr><th style="width:22%">Fraza użytkownika</th><th style="width:12%">Podpowiedź App Store</th><th style="width:30%">Konkurencja w wynikach (PL)</th><th style="width:20%">Gdzie pokryta</th><th>Ocena</th></tr>
+<tr><td>przewodnik wrocław</td><td>wzorzec „przewodnik &lt;miasto&gt;”</td><td>słaba: Awesome Wroclaw (2 oceny), aplikacje o krasnalach</td><td>nazwa</td><td>główny cel</td></tr>
+<tr><td>zwiedzanie, zwiedzanie wrocławia</td><td><span class="ok">tak</span> („zwiedzanie”)</td><td>bardzo słaba: tylko 2 trafienia dla pełnej frazy</td><td>podtytuł + nazwa</td><td>główny cel</td></tr>
+<tr><td>krasnale wrocław, wrocławskie krasnale</td><td><span class="ok">tak</span></td><td>silna: Wroclaw Dwarf: map (172 oceny), Wrocław Dwarfs (128)</td><td>keywords + nazwa</td><td>trudna, ale marka pomaga</td></tr>
+<tr><td>mapa krasnali</td><td><span class="ok">tak</span></td><td>aplikacje o krasnalach</td><td>podtytuł + keywords</td><td>dodatkowa</td></tr>
+<tr><td>atrakcje turystyczne</td><td><span class="ok">tak</span></td><td>ogólna, bez lidera dla Wrocławia</td><td>keywords</td><td>dodatkowa</td></tr>
+<tr><td>plan podróży</td><td><span class="ok">tak</span> („plan podrozy”)</td><td>ogólne planery podróży</td><td>podtytuł + keywords</td><td>dodatkowa</td></tr>
+<tr><td>wycieczki, spacer, zabytki</td><td><span class="ok">tak</span></td><td>ogólne, różne kategorie</td><td>keywords</td><td>łączone z „wrocław”</td></tr>
+<tr><td>breslau</td><td><span class="ok">tak</span> (2 podpowiedzi)</td><td>słaba</td><td>keywords</td><td>turyści z Niemiec</td></tr>
+<tr><td>weekend wrocław</td><td>nie</td><td>brak danych</td><td>keywords</td><td>hipoteza do testu</td></tr></table>
+<p><b>Odrzucone:</b> „hala stulecia”, „panorama racławicka”, „ostrów tumski”, „co zobaczyć” (brak podpowiedzi, czyli mało wyszukiwań; szkoda bajtów); „city guide” (silna globalna konkurencja, przeniesione do lokalizacji en-GB); nazwy konkurencji (zakaz Apple); „wrocław” w keywords (jest już w nazwie).</p>
+
+<h2>3. Propozycje dalszej optymalizacji</h2>
+<ul><li><b>Lokalizacja niemiecka</b> z „Breslau” w nazwie lub podtytule, bo w PL ta fraza ma już podpowiedzi, a konkurencja po niemiecku jest prawie zerowa.</li>
+<li><b>App Preview</b> (wideo 15–30 s) pokazujące proces dodaj do planu → plan → mapa, czyli wyróżnik, którego nie da się w pełni oddać statycznym obrazem.</li>
+<li><b>In-App Events</b> związane z wydarzeniami w mieście (jarmark świąteczny, Noc Muzeów). Mają własne karty w wyszukiwaniu i na stronie produktu.</li>
+<li><b>Custom Product Pages</b> pod różne źródła ruchu: „Krasnale z dziećmi” dla kampanii rodzinnych, „Weekend we Wrocławiu” dla reklam na Instagramie.</li>
+<li><b>Oceny:</b> prośba o ocenę (SKStoreReviewController) po ukończeniu trasy, czyli w momencie zadowolenia. Liczba ocen to największa przewaga liderów niszy.</li>
+<li><b>Apple Search Ads</b> na start: płatna widoczność dla fraz „przewodnik wrocław” i „zwiedzanie”, przy okazji realne dane o popularności fraz.</li></ul>
+
+<h2>4. Plan pomiaru skuteczności</h2>
+<table><tr><th style="width:26%">Wskaźnik</th><th style="width:24%">Źródło</th><th>Co mówi i jak reagować</th></tr>
+<tr><td>Wyświetlenia (impressions) z wyszukiwania</td><td>App Store Connect, App Analytics</td><td>Czy słowa kluczowe działają. Spadek albo brak wzrostu po wydaniu oznacza wymianę najsłabszych słów.</td></tr>
+<tr><td>Pozycja dla 10 fraz z tabeli w p. 2</td><td>narzędzie ASO (np. AppTweak, Appfigures) albo ręczny pomiar</td><td>Frazy poza top 10 po 4–6 tygodniach zastępuję kolejnymi kandydatami.</td></tr>
+<tr><td>Konwersja: wyświetlenie → strona produktu → pobranie</td><td>App Analytics, z podziałem na źródło</td><td>Niska konwersja z wyszukiwania = problem z ikoną lub pierwszymi grafikami; niska na stronie produktu = problem z dalszymi grafikami lub opisem.</td></tr>
+<tr><td>Wynik testów A/B</td><td>Product Page Optimization</td><td>Test 1: pierwsza grafika „plan dnia” vs „odkrywaj”. Test 2: ikona na pomarańczowym vs kremowym tle. Test 3: kolejność grafik 2–6. Wdrażam wariant dopiero przy wyniku z wysoką pewnością podaną przez App Store Connect.</td></tr>
+<tr><td>Retencja D1/D7, średnia ocena</td><td>App Analytics, oceny</td><td>Sprawdza, czy obietnica ze strony produktu pokrywa się z doświadczeniem. Wysoka konwersja przy słabej retencji = metadane obiecują za dużo.</td></tr></table>
+<p>Cykl: zmiana metadanych (keywords tylko z nową wersją aplikacji), 4–6 tygodni zbierania danych, porównanie z poprzednim okresem przy podobnej sezonowości, decyzja. Turystyka jest sezonowa, więc porównuję okresy rok do roku albo równoległym testem A/B, a nie miesiąc do miesiąca.</p>
+
+<h2>5. AI w tworzeniu materiałów ASO</h2>
+<table><tr><th style="width:50%">Co AI zrobiło w tym zadaniu</th><th>Co wymaga decyzji lub weryfikacji człowieka</th></tr>
+<tr><td><ul><li>Zebranie danych o konkurencji (wyniki wyszukiwania, oceny, języki, zrzuty) i podpowiedzi wyszukiwarki App Store.</li><li>Propozycje nazwy, podtytułu, opisu i podpisów grafik oraz liczenie znaków i bajtów.</li><li>Złożenie ikony i grafik w wymaganych rozmiarach i sprawdzenie, że PNG nie mają kanału alfa.</li><li>Wskazanie ryzyka: konkurent używa nazwy „Krasnal Wrocław”.</li></ul></td>
+<td><ul><li>Dostępność nazwy i znaki towarowe.</li><li>Fakty w treściach (godziny, ceny, historia). AI potrafi je zmyślić, co było widać w zadaniu 1.</li><li>Faktyczna popularność fraz: podpowiedzi nie podają wolumenu.</li><li>Zgodność obietnic z gotową aplikacją (App Review 2.3).</li><li>Ton i poprawność języka, wrażliwość kulturowa przy lokalizacjach.</li><li>Wybór wariantów: na podstawie testów A/B, nie oceny modelu.</li></ul></td></tr></table>
+</body></html>
