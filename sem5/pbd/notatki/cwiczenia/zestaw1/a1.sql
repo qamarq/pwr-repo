@@ -1,5 +1,5 @@
 /*
-ZADANIE 7 – podzapytanie skorelowane, GROUP BY + HAVING
+KARTKÓWKA 1, PONIEDZIAŁEK, ZADANIE 1 – podzapytanie skorelowane, GROUP BY + HAVING
 
 Wypisać bandy, w których występują co najmniej dwa koty ponadprzeciętne, czyli
 takie, których całkowity przydział myszy (przydział + extra, NULL = 0) jest

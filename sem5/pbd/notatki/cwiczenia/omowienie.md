@@ -1,9 +1,11 @@
-# Zadania 1–9: co trzeba umieć
+# Zadania 1–6 (z list): co trzeba umieć
+
+Zadania z kartkówek są w `zestaw1/` i `zestaw2/`, każdy folder ma własne `omowienie.md`.
 
 ## Zad 1: funkcje wierszowe, daty, CASE
 - **Data:** `EXTRACT(MONTH FROM data) >= 6` daje drugą połowę roku.
-- **Pełne lata stażu:** `TRUNC(MONTHS_BETWEEN(DATE '2012-01-01', w_stadku_od) / 12)`. Samo odejmowanie lat (`2012 - rok`) jest złe, bo nie patrzy na miesiąc i dzień. W Postgresie to `EXTRACT(YEAR FROM AGE(...))`.
-- **NULL w sumie:** `przydzial + NVL(myszy_extra, 0)`, bo `50 + NULL = NULL`. W Postgresie zamiast `NVL` jest `COALESCE`.
+- **Pełne lata stażu:** `TRUNC(MONTHS_BETWEEN(DATE '2012-01-01', w_stadku_od) / 12)`. Samo odejmowanie lat (`2012 - rok`) jest złe, bo nie patrzy na miesiąc i dzień.
+- **NULL w sumie:** `przydzial + NVL(myszy_extra, 0)`, bo `50 + NULL = NULL`.
 - **CASE:** warunki sprawdzają się po kolei, wygrywa pierwszy prawdziwy. Dlatego wystarczy `< 50`, potem `<= 70`, a na koniec `ELSE`.
 - **INITCAP:** zmienia `BOLEK` na `Bolek`.
 - **ORDER BY:** można sortować po aliasie w cudzysłowie (`"Staz"`).
@@ -45,10 +47,9 @@
 - **`SYS_CONNECT_BY_PATH(pseudo, ' -> ')`:** cała ścieżka, ale z separatorem na początku, stąd `SUBSTR(..., 5)`.
 - **Kolejność wykonania:** `WHERE` działa dopiero po zbudowaniu drzewa. Dlatego `WHERE szef IS NULL` zostawia tylko ostatni wiersz każdej ścieżki, ten z samą górą.
 - **Pułapka:** w `ORDER BY` samo `pseudo` to pseudonim bieżącego wiersza (TYGRYS), a nie kota startowego. Trzeba sortować po aliasie albo numerze kolumny.
-- **W Postgresie:** `WITH RECURSIVE`. Część startowa `UNION ALL` krok złączony z samym CTE. Licznik i ścieżkę przenosi się w kolumnach.
 
-## Zad 6 i zad 9: „jedyny w grupie”, czyli NOT EXISTS
-To ten sam schemat. Zad 9 jest wariantem zad 6.
+## Zad 6: „jedyny w grupie”, czyli NOT EXISTS
+Ten sam schemat jest w `zestaw1/a3.sql`.
 
 ```sql
 WHERE NOT EXISTS (SELECT 1 FROM ... K2 ...
@@ -62,49 +63,32 @@ WHERE NOT EXISTS (SELECT 1 FROM ... K2 ...
 - **`DISTINCT`:** kot mógł mieć kilka incydentów z tym samym gatunkiem.
 - **`NOT EXISTS` a `NOT IN`:** `NOT IN` daje pusty wynik, gdy podzapytanie zwróci choć jeden NULL. `NOT EXISTS` nie ma tego problemu.
 
-## Zad 7: porównanie z grupą, a potem liczenie
-- **Krok 1:** podzapytanie skorelowane liczy średnią dla tej samej płci i funkcji:
-  `x > (SELECT AVG(...) FROM kocury k2 WHERE k2.plec = k.plec AND k2.funkcja = k.funkcja)`
-- **Krok 2:** `GROUP BY` banda i `HAVING COUNT(*) >= 2`.
-- **Czytaj treść dokładnie:**
-  - „średnia kotów o tej samej funkcji” wlicza samego kota;
-  - „średnia **innych** kotów” wymaga dodania `AND k2.pseudo <> k.pseudo`;
-  - „całkowity przydział” oznacza przydział + extra z `NVL`.
-- **Alternatywa:** `AVG(...) OVER (PARTITION BY plec, funkcja)` w podzapytaniu w `FROM`, a filtr piętro wyżej. Funkcji okna nie wolno użyć w `WHERE` tego samego zapytania.
+## Funkcje z zadań 1–6 i kartkówki 1 (zestaw1/a1–a3)
 
-## Zad 8: poddrzewa i agregacja
-- **Bez `START WITH`:** każdy kot jest korzeniem swojego poddrzewa. `CONNECT_BY_ROOT pseudo` mówi, do którego poddrzewa należy wiersz.
-- **Agregacja:** w podzapytaniu powstają pary (korzeń, kot z jego poddrzewa). Na zewnątrz jest `GROUP BY korzen HAVING COUNT(*) >= 2 AND SUM(...) > 200`.
-- **Sam korzeń** też jest w swoim poddrzewie (`LEVEL = 1`). Żeby liczyć tylko podwładnych, dodaj `WHERE LEVEL > 1`.
-- **W Postgresie:** część startowa to `SELECT pseudo AS korzen, pseudo FROM kocury`, czyli wszyscy. Krok przenosi `korzen` w dół, a potem jest `GROUP BY korzen`.
-
-## Funkcje z zadań 1–9 w podziale na bazy
-
-### Wspólne (Oracle, Postgres, MSSQL)
+### Ogólne
 | Funkcja | Co robi | Zadanie |
 |---|---|---|
-| `COUNT(*)` | liczy wszystkie wiersze w grupie | 2, 3, 4, 7, 8 |
+| `COUNT(*)` | liczy wszystkie wiersze w grupie | 2, 3, 4, zestaw1/a1, zestaw1/a2 |
 | `COUNT(kol)` | liczy wiersze, w których kolumna nie jest NULL | 2 (`myszy_extra`), 3 (`WK.pseudo`) |
 | `COUNT(DISTINCT kol)` | liczy unikalne wartości; ratunek przy mnożeniu wierszy przez JOIN | 3 |
 | `COUNT(CASE WHEN … THEN 1 END)` | liczy tylko wiersze spełniające warunek | 2 |
-| `SUM(x)` | suma; z `CASE … THEN 1 ELSE 0` też liczy warunkowo | 3, 8 |
-| `AVG(x)` | średnia; pomija NULL-e, więc najpierw `NVL`/`COALESCE` | 2, 4, 7 |
+| `SUM(x)` | suma; z `CASE … THEN 1 ELSE 0` też liczy warunkowo | 3, zestaw1/a2 |
+| `AVG(x)` | średnia; pomija NULL-e, więc najpierw `NVL` | 2, 4, zestaw1/a1 |
 | `MIN(x)` / `MAX(x)` | najmniejsza / największa wartość | 2, 4 |
 | `ROUND(x, n)` | zaokrągla do n miejsc po przecinku | 2, 4 |
-| `COALESCE(a, b, …)` | pierwszy argument różny od NULL | 1, 2, 4 |
 | `CASE WHEN … THEN … ELSE … END` | if-else w zapytaniu; wygrywa pierwszy prawdziwy warunek | 1, 3, 4 |
-| `EXTRACT(MONTH FROM d)` | część daty jako liczba (w MSSQL: `MONTH(d)` / `DATEPART`) | 1 |
+| `EXTRACT(MONTH FROM d)` | część daty jako liczba | 1 |
 | `RANK() OVER (PARTITION BY … ORDER BY …)` | miejsce z remisami i dziurami: 1, 2, 2, 4 | 4 |
 | `DENSE_RANK() OVER (…)` | miejsce z remisami bez dziur: 1, 2, 2, 3 | 4 (alternatywa) |
 | `ROW_NUMBER() OVER (…)` | kolejny numer, bez remisów: 1, 2, 3, 4 | 4 (alternatywa) |
-| `AVG(x) OVER (PARTITION BY …)` | średnia grupy dopisana do każdego wiersza, bez zwijania | 4, 7 (alternatywa) |
-| `EXISTS` / `NOT EXISTS` | czy podzapytanie zwraca jakikolwiek wiersz; odporne na NULL | 6, 9 |
+| `AVG(x) OVER (PARTITION BY …)` | średnia grupy dopisana do każdego wiersza, bez zwijania | 4, zestaw1/a1 (alternatywa) |
+| `EXISTS` / `NOT EXISTS` | czy podzapytanie zwraca jakikolwiek wiersz; odporne na NULL | 6, zestaw1/a3 |
 | `IN (SELECT …)` | czy wartość jest w wyniku podzapytania | 4 |
 
 ### Oracle
 | Funkcja | Co robi | Zadanie |
 |---|---|---|
-| `NVL(x, 0)` | zamienia NULL na wartość (2 argumenty) | 1, 2, 3, 4, 7 |
+| `NVL(x, 0)` | zamienia NULL na wartość (2 argumenty) | 1, 2, 3, 4, zestaw1/a1 |
 | `NVL2(x, a, b)` | `a`, gdy x nie jest NULL, `b`, gdy jest | 2 (alternatywa) |
 | `INITCAP(s)` | pierwsza litera wielka, reszta małe: `BOLEK` → `Bolek` | 1 |
 | `MONTHS_BETWEEN(d1, d2)` | liczba miesięcy między datami (ułamkowa) | 1 |
@@ -112,46 +96,14 @@ WHERE NOT EXISTS (SELECT 1 FROM ... K2 ...
 | `TO_CHAR(x)` | liczba/data na tekst; potrzebne, żeby dać `'-'` zamiast NULL | 4 |
 | `DATE '2012-01-01'` | literał daty | 1 |
 | `START WITH warunek` | od których wierszy zaczyna się drzewo | 5 |
-| `CONNECT BY PRIOR pseudo = szef` | idzie w dół, do podwładnych | 8 |
+| `CONNECT BY PRIOR pseudo = szef` | idzie w dół, do podwładnych | zestaw1/a2 |
 | `CONNECT BY pseudo = PRIOR szef` | idzie w górę, do szefów | 5 |
-| `LEVEL` | głębokość w drzewie, start = 1 | 5, 8 |
-| `CONNECT_BY_ROOT kol` | wartość z wiersza, od którego zaczęła się ścieżka | 5, 8 |
+| `LEVEL` | głębokość w drzewie, start = 1 | 5, zestaw1/a2 |
+| `CONNECT_BY_ROOT kol` | wartość z wiersza, od którego zaczęła się ścieżka | 5, zestaw1/a2 |
 | `SYS_CONNECT_BY_PATH(kol, sep)` | cała ścieżka jako napis, z separatorem na początku | 5 |
 | `SUBSTR(s, od, dl)` | wycina fragment napisu; tu ucina początkowe `' -> '` | 5 |
 | `CONNECT_BY_ISLEAF` | 1, gdy wiersz nie ma dzieci | 5 (alternatywa) |
 | `dual` | sztuczna tabela z jednym wierszem do `SELECT 2009 FROM dual` | – |
-
-### Postgres
-| Funkcja | Co robi | Odpowiednik w Oracle |
-|---|---|---|
-| `COALESCE(x, 0)` | zamienia NULL (nie ma `NVL`) | `NVL` |
-| `INITCAP(s)` | jak w Oracle | `INITCAP` |
-| `AGE(d1, d2)` | odstęp w latach/miesiącach/dniach | `MONTHS_BETWEEN` |
-| `EXTRACT(YEAR FROM AGE(d1, d2))` | pełne lata między datami | `TRUNC(MONTHS_BETWEEN(…) / 12)` |
-| `x::text` / `CAST(x AS text)` | rzutowanie na tekst | `TO_CHAR` |
-| `WITH RECURSIVE nazwa AS (start UNION ALL krok)` | drzewo; krok łączy się z samym CTE | `START WITH` + `CONNECT BY` |
-| kolumna `poziom` / `poziom + 1` | ręczny licznik w rekurencji | `LEVEL` |
-| kolumna `korzen` przenoszona w kroku | ręczny korzeń | `CONNECT_BY_ROOT` |
-| `sciezka \|\| ' -> ' \|\| pseudo` (start: `pseudo::text`) | ręcznie budowana ścieżka | `SYS_CONNECT_BY_PATH` |
-| `REPEAT(' ', n)` | wcięcie w drzewie | `LPAD(' ', n)` |
-| `STRING_AGG(kol, ', ' ORDER BY kol)` | sklejenie wartości grupy w napis | `LISTAGG … WITHIN GROUP` |
-| `COUNT(*) FILTER (WHERE …)` | krótszy warunkowy COUNT | `COUNT(CASE …)` |
-
-### MSSQL (T-SQL)
-| Funkcja | Co robi | Odpowiednik w Oracle |
-|---|---|---|
-| `ISNULL(x, 0)` | zamienia NULL | `NVL` |
-| `MONTH(d)` / `YEAR(d)` / `DATEPART(MONTH, d)` | część daty | `EXTRACT` |
-| `DATEDIFF(MONTH, d1, d2)` | liczy przekroczone granice miesięcy, a nie pełne miesiące | `MONTHS_BETWEEN` |
-| `DATEADD(YEAR, n, d)` | dodaje lata/miesiące/dni | `ADD_MONTHS` |
-| `CAST(x AS VARCHAR(10))` | rzutowanie na tekst | `TO_CHAR` |
-| `UPPER(LEFT(s,1)) + LOWER(SUBSTRING(s,2,100))` | nie ma `INITCAP`, trzeba ręcznie | `INITCAP` |
-| `+` | łączenie napisów (NULL psuje wynik) | `\|\|` |
-| `WITH nazwa AS (start UNION ALL krok)` | drzewo, bez słowa `RECURSIVE` | `CONNECT BY` |
-| `CAST(sciezka + ' -> ' + pseudo AS VARCHAR(200))` | ścieżka; obie części CTE muszą mieć ten sam typ | `SYS_CONNECT_BY_PATH` |
-| `REPLICATE(' ', n)` | wcięcie w drzewie | `LPAD` |
-| `STRING_AGG(kol, ', ') WITHIN GROUP (ORDER BY kol)` | sklejenie wartości grupy | `LISTAGG` |
-| `AVG(1.0 * x)` | `AVG` z kolumny INT zwraca INT, `1.0 *` wymusza ułamek | – |
 
 ## Ściąga: które narzędzie do czego
 | Treść zadania mówi… | Użyj |
@@ -161,6 +113,10 @@ WHERE NOT EXISTS (SELECT 1 FROM ... K2 ...
 | „w porównaniu do jego grupy” | podzapytanie skorelowane albo `OVER (PARTITION BY)` |
 | „miejsce / ranking” | `RANK()` / `DENSE_RANK()` / `ROW_NUMBER()` |
 | „jako jedyny / żaden inny” | `NOT EXISTS` + `<> siebie` |
-| „szefowie / droga / poddrzewo” | `CONNECT BY` (Oracle) / `WITH RECURSIVE` (Postgres) |
-| „zamiast NULL daj 0 / '-'” | `NVL` / `COALESCE` (dla '-' najpierw `TO_CHAR`) |
+| „szefowie / droga / poddrzewo” | `CONNECT BY` |
+| „zamiast NULL daj 0 / '-'” | `NVL` (dla '-' najpierw `TO_CHAR`) |
 | złączenie z incydentami | uwaga na mnożenie wierszy: `COUNT(DISTINCT ...)` |
+| „X w kolumnach”, „zamiast braków 0” | `CROSS JOIN` siatki + `LEFT JOIN` + `COUNT/AVG(CASE …)` + `NVL` |
+| „ostatnich N incydentów” | `ROWS BETWEEN N PRECEDING AND 1 PRECEDING` |
+| „poprzedni / następny” | `LAG` / `LEAD` z wartością domyślną |
+| „pierwszy / najstarszy w grupie” | `ROW_NUMBER()` w CTE, piętro wyżej `WHERE rn = 1` |

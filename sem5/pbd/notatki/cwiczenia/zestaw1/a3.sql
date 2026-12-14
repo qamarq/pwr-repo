@@ -1,5 +1,5 @@
 /*
-ZADANIE 9 – NOT EXISTS, podzapytanie skorelowane
+KARTKÓWKA 1, PONIEDZIAŁEK, ZADANIE 3 – NOT EXISTS, podzapytanie skorelowane
 
 Wypisać koty, które jako jedyne ze swojej bandy miały incydent z danym gatunkiem
 wroga.

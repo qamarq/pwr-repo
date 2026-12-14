@@ -8,8 +8,7 @@ służbową aż do kota, który nie ma szefa:
 - "Droga sluzbowa"  – pseudonimy od kota do samej góry, oddzielone ' -> '.
 Posortuj malejąco po liczbie szczebli, a następnie po pseudonimie.
 
-Oracle: CONNECT BY (+ SYS_CONNECT_BY_PATH / CONNECT_BY_ISLEAF lub LEVEL),
-Postgres: WITH RECURSIVE.
+Oracle: CONNECT BY (+ SYS_CONNECT_BY_PATH / CONNECT_BY_ISLEAF lub LEVEL).
 
 Oczekiwany wynik:
 Kot      | Liczba szczebli | Droga sluzbowa

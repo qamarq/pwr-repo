@@ -1,5 +1,5 @@
 /*
-ZADANIE 8 – hierarchia, drzewo + GROUP BY
+KARTKÓWKA 1, PONIEDZIAŁEK, ZADANIE 2 – hierarchia, drzewo + GROUP BY
 
 Wypisać drzewa z hierarchii kotów (kot + wszyscy jego bezpośredni i pośredni
 podwładni), które mają co najmniej dwa koty, a suma ich przydziałów myszy jest
@@ -16,18 +16,6 @@ SELECT korzen AS "Korzen", COUNT(*) AS "Liczba kotow", SUM(przydzial_myszy) AS "
 FROM (SELECT CONNECT_BY_ROOT pseudo AS korzen, przydzial_myszy
       FROM kocury
       CONNECT BY PRIOR pseudo = szef)
-GROUP BY korzen
-HAVING COUNT(*) >= 2 AND SUM(przydzial_myszy) > 200
-ORDER BY 3 DESC;
-
--- postgres
-WITH RECURSIVE pod AS (
-    SELECT pseudo AS korzen, pseudo, przydzial_myszy FROM kocury
-    UNION ALL
-    SELECT p.korzen, k.pseudo, k.przydzial_myszy FROM kocury k JOIN pod p ON k.szef = p.pseudo
-)
-SELECT korzen AS "Korzen", COUNT(*) AS "Liczba kotow", SUM(przydzial_myszy) AS "Suma przydzialow"
-FROM pod
 GROUP BY korzen
 HAVING COUNT(*) >= 2 AND SUM(przydzial_myszy) > 200
 ORDER BY 3 DESC;
