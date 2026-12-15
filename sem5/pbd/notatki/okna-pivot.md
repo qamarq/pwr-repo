@@ -2,11 +2,14 @@
 
 Zakres: lista 4 i to, co było na kartkówce 2 grupy z poniedziałku (`cwiczenia/zestaw2/a1–a3.sql`). Na kartkówce 1 nasza grupa dostała **te same trzy typy zadań co poniedziałek, tylko z innym haczykiem**, więc tutaj spodziewaj się trzech zadań w stylu `zestaw2/a1`, `a2` i `a3`.
 
+ALTER SESSION SET current_schema = c##kotki;
+
 ## Co musisz umieć: lista kontrolna
 
 Jeśli umiesz każdy punkt napisać z pamięci, jesteś gotowy.
 
 **Zadanie 1: pivot (jak `zestaw2/a1`, `b1`, `b4`)**
+
 - [ ] kolumna z kategorią: `COUNT(CASE WHEN warunek THEN 1 END)` i `AVG(CASE WHEN warunek THEN x END)` (w `AVG` bez `ELSE`)
 - [ ] „zamiast braków 0”: `NVL` na `AVG`, `COUNT` daje 0 sam
 - [ ] „wszystkie gatunki/bandy/funkcje”: `LEFT JOIN` od tabeli słownikowej
@@ -15,6 +18,7 @@ Jeśli umiesz każdy punkt napisać z pamięci, jesteś gotowy.
 - [ ] `COUNT(kolumna)` zamiast `COUNT(*)` po `LEFT JOIN`
 
 **Zadanie 2: średnia krocząca i łańcuch CTE (jak `zestaw2/a2`, `b2`, `b5`)**
+
 - [ ] `AVG(x) OVER (ORDER BY data, pseudo ROWS BETWEEN N PRECEDING AND 1 PRECEDING)`: N poprzednich, bez bieżącego
 - [ ] warianty ramki: `... AND CURRENT ROW` (z bieżącym), `1 FOLLOWING AND N FOLLOWING` (następne)
 - [ ] `PARTITION BY` w oknie, gdy średnia ma być „w obrębie bandy/funkcji/gatunku”
@@ -25,6 +29,7 @@ Jeśli umiesz każdy punkt napisać z pamięci, jesteś gotowy.
 - [ ] okna nie wolno użyć w `WHERE`: liczysz je w CTE, filtrujesz piętro wyżej
 
 **Zadanie 3: LAG/LEAD i ranking (jak `zestaw2/a3`, `b3`, `b6`)**
+
 - [ ] `LAG(imie, 1, 'Zalozyciel') OVER (PARTITION BY grupa ORDER BY data)`, `LEAD` analogicznie
 - [ ] różnica dat: `data - LAG(data) OVER (...)` daje dni (w obu bazach)
 - [ ] `ROW_NUMBER` / `RANK` / `DENSE_RANK`: 1,2,3,4 / 1,2,2,4 / 1,2,2,3; `RANK() - 1` = ilu ściśle lepszych
@@ -32,6 +37,7 @@ Jeśli umiesz każdy punkt napisać z pamięci, jesteś gotowy.
 - [ ] jednoznaczne `ORDER BY` w oknie (data, potem pseudo)
 
 ## Plan nauki
+
 1. Przeczytaj sekcję -1 (podstawy: kolejność wykonania, `GROUP BY`, `HAVING`, `ORDER BY`, złączenia), a potem sekcję 0, żeby zrozumieć, co robi pivot, okno i ramka.
 2. Napisz **samodzielnie** `cwiczenia/zestaw2/a1–a3.sql` i porównaj z oczekiwanym wynikiem w pliku.
 3. Potem `zestaw2/b1–b6.sql`: to te same zadania z innymi haczykami. Przed pisaniem przeczytaj treść i znajdź haczyk (opisane w `cwiczenia/zestaw2/omowienie.md`).
@@ -55,17 +61,18 @@ ZOMBI    | KOREK | M    | BANDZIOR |        3 |              75 |          13
 
 Zapytanie piszesz w jednej kolejności, a baza wykonuje je w innej. To tłumaczy prawie wszystkie błędy typu „kolumna nie istnieje” albo „tu nie wolno”:
 
-| Kolejność wykonania | Klauzula | Co robi |
-|---|---|---|
-| 1 | `FROM` + `JOIN` | bierze tabele i łączy je w jedną dużą |
-| 2 | `WHERE` | wyrzuca **pojedyncze wiersze** |
-| 3 | `GROUP BY` | skleja wiersze w grupy |
-| 4 | `HAVING` | wyrzuca **całe grupy** |
-| 5 | okna (`OVER`) | liczą się na tym, co zostało |
-| 6 | `SELECT` | wylicza kolumny wyniku i nadaje aliasy |
-| 7 | `ORDER BY` | sortuje gotowy wynik |
+| Kolejność wykonania | Klauzula        | Co robi                                |
+| ------------------- | --------------- | -------------------------------------- |
+| 1                   | `FROM` + `JOIN` | bierze tabele i łączy je w jedną dużą  |
+| 2                   | `WHERE`         | wyrzuca **pojedyncze wiersze**         |
+| 3                   | `GROUP BY`      | skleja wiersze w grupy                 |
+| 4                   | `HAVING`        | wyrzuca **całe grupy**                 |
+| 5                   | okna (`OVER`)   | liczą się na tym, co zostało           |
+| 6                   | `SELECT`        | wylicza kolumny wyniku i nadaje aliasy |
+| 7                   | `ORDER BY`      | sortuje gotowy wynik                   |
 
 Wnioski:
+
 - W `WHERE` nie ma jeszcze grup, więc nie da się tam użyć `COUNT`/`AVG`. Warunek na agregat idzie do `HAVING`.
 - W `WHERE` nie ma jeszcze okien, więc warunek na okno wymaga CTE albo podzapytania.
 - Aliasy z `SELECT` istnieją dopiero od kroku 6. Dlatego w `WHERE` i `GROUP BY` trzeba powtórzyć wyrażenie (np. `GROUP BY EXTRACT(YEAR FROM data)`), a w `ORDER BY` alias już działa.
@@ -165,19 +172,19 @@ data2 - data1                         -- liczba dni
 
 Zasada: **późniejsza data minus wcześniejsza = liczba dni**. Odwrotnie wychodzi liczba ujemna.
 
-| Co potrzebujesz | Oracle |
-|---|---|
-| dzisiaj | `TRUNC(SYSDATE)` |
-| konkretna data | `DATE '2025-01-01'` |
-| staż w dniach (do dziś) | `TRUNC(SYSDATE) - w_stadku_od` |
-| staż w dniach na dany dzień | `DATE '2025-01-01' - w_stadku_od` |
-| staż w momencie incydentu | `wk.data_incydentu - k.w_stadku_od` |
-| dni od poprzedniego w grupie | `d - LAG(d) OVER (PARTITION BY ... ORDER BY d)` |
-| pełne lata stażu | `TRUNC(MONTHS_BETWEEN(SYSDATE, w_stadku_od) / 12)` |
-| rok / miesiąc / dzień | `EXTRACT(YEAR FROM d)` (też `MONTH`, `DAY`) |
-| kwartał | `CEIL(EXTRACT(MONTH FROM d) / 3)` albo `TO_CHAR(d, 'Q')` |
-| półrocze | `CASE WHEN EXTRACT(MONTH FROM d) <= 6 THEN 1 ELSE 2 END` |
-| filtr na rok | `WHERE EXTRACT(YEAR FROM d) = 2009` |
+| Co potrzebujesz              | Oracle                                                   |
+| ---------------------------- | -------------------------------------------------------- |
+| dzisiaj                      | `TRUNC(SYSDATE)`                                         |
+| konkretna data               | `DATE '2025-01-01'`                                      |
+| staż w dniach (do dziś)      | `TRUNC(SYSDATE) - w_stadku_od`                           |
+| staż w dniach na dany dzień  | `DATE '2025-01-01' - w_stadku_od`                        |
+| staż w momencie incydentu    | `wk.data_incydentu - k.w_stadku_od`                      |
+| dni od poprzedniego w grupie | `d - LAG(d) OVER (PARTITION BY ... ORDER BY d)`          |
+| pełne lata stażu             | `TRUNC(MONTHS_BETWEEN(SYSDATE, w_stadku_od) / 12)`       |
+| rok / miesiąc / dzień        | `EXTRACT(YEAR FROM d)` (też `MONTH`, `DAY`)              |
+| kwartał                      | `CEIL(EXTRACT(MONTH FROM d) / 3)` albo `TO_CHAR(d, 'Q')` |
+| półrocze                     | `CASE WHEN EXTRACT(MONTH FROM d) <= 6 THEN 1 ELSE 2 END` |
+| filtr na rok                 | `WHERE EXTRACT(YEAR FROM d) = 2009`                      |
 
 Przykład (ZERO, w stadzie od 2010-03-01): 6132 dni stażu i 16 pełnych lat (stan na dziś), 1. kwartał, 1. półrocze.
 
@@ -485,14 +492,14 @@ SUM(CASE WHEN banda = 'X' THEN wartosc ELSE 0 END)       -- ELSE 0 → 0 zamiast
 
 ### Ramki
 
-| Zapis | Znaczenie |
-|---|---|
-| brak ramki, jest `ORDER BY` | `RANGE UNBOUNDED PRECEDING`: od początku do bieżącego **razem z remisami** |
-| `ROWS UNBOUNDED PRECEDING` | suma narastająca wiersz po wierszu |
-| `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW` | średnia z 3 ostatnich wierszy (z bieżącym) |
-| `ROWS BETWEEN 10 PRECEDING AND 1 PRECEDING` | 10 **poprzednich** wierszy, **bez** bieżącego |
-| `RANGE BETWEEN 365 PRECEDING AND CURRENT ROW` (kolumna `DATE`) | wszystko z ostatnich 365 dni (liczba przy dacie to dni) |
-| `GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW` | bieżąca grupa równych wartości i poprzednia |
+| Zapis                                                          | Znaczenie                                                                  |
+| -------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| brak ramki, jest `ORDER BY`                                    | `RANGE UNBOUNDED PRECEDING`: od początku do bieżącego **razem z remisami** |
+| `ROWS UNBOUNDED PRECEDING`                                     | suma narastająca wiersz po wierszu                                         |
+| `ROWS BETWEEN 2 PRECEDING AND CURRENT ROW`                     | średnia z 3 ostatnich wierszy (z bieżącym)                                 |
+| `ROWS BETWEEN 10 PRECEDING AND 1 PRECEDING`                    | 10 **poprzednich** wierszy, **bez** bieżącego                              |
+| `RANGE BETWEEN 365 PRECEDING AND CURRENT ROW` (kolumna `DATE`) | wszystko z ostatnich 365 dni (liczba przy dacie to dni)                    |
+| `GROUPS BETWEEN 1 PRECEDING AND CURRENT ROW`                   | bieżąca grupa równych wartości i poprzednia                                |
 
 - **`ROWS`** liczy fizyczne wiersze, a **`RANGE`** wartości kolumny z `ORDER BY`. Średnia z „3 dni” i z „3 ostatnich wpisów” to różne rzeczy.
 - **Pułapka domyślnej ramki:** przy dwóch wierszach z tą samą datą suma narastająca od razu wlicza oba. Żeby iść wiersz po wierszu: `ROWS UNBOUNDED PRECEDING` i jednoznaczne `ORDER BY` (np. data i pseudo).
@@ -671,7 +678,7 @@ ORDER BY rok;
  2011 |                     0 |                  0 |                      1
 ```
 
-**Finalne** (procent na bandę i miesiąc): flaga 0/1 sprawia, że `SUM(wyzszy)` to liczba trafień, więc procent to `100.0 * SUM / COUNT`. 
+**Finalne** (procent na bandę i miesiąc): flaga 0/1 sprawia, że `SUM(wyzszy)` to liczba trafień, więc procent to `100.0 * SUM / COUNT`.
 
 ```sql
 SELECT nazwa AS nazwa_bandy,
