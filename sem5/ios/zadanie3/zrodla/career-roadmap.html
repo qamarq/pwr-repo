@@ -1,0 +1,137 @@
+<!doctype html><html lang="pl"><head><meta charset="utf-8"><title>Plan rozwoju zawodowego</title><style>
+@font-face{font-family:Cal;src:url("file:///Applications/Microsoft%20Word.app/Contents/Resources/DFonts/Calibri.ttf")}
+@font-face{font-family:Cal;font-weight:700;src:url("file:///Applications/Microsoft%20Word.app/Contents/Resources/DFonts/Calibrib.ttf")}
+@page{size:A4;margin:19mm 23mm 18mm;@bottom-center{content:counter(page);font:10pt Cal,Calibri,Arial}}
+body{font-family:Cal,Calibri,Arial,sans-serif;font-size:11pt;line-height:1.3;color:#000;margin:0}
+h1{font-size:18pt;margin:0 0 3px}.sub{margin:0 0 14px}
+h2{font-size:14pt;margin:17px 0 6px;break-after:avoid}h3{font-size:11.5pt;margin:12px 0 4px;break-after:avoid}
+p{margin:0 0 8px;break-inside:avoid}
+a{color:#0563C1}
+table{border-collapse:collapse;width:calc(100% - 2px);font-size:10pt;line-height:1.22;margin:6px 0 12px}tr{break-inside:avoid}thead{display:table-header-group}
+th,td{border:1px solid #000;padding:3px 6px;vertical-align:top;text-align:left}
+.fig{break-inside:avoid;margin:8px 0 12px}.cap{font-size:10pt;text-align:center;margin:4px 0 0}
+ol{padding-left:22px;margin:0;font-size:10pt}ol li{margin:0 0 3px;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:20mm 1fr 1fr 1fr;gap:4px;font-size:9.6pt;line-height:1.22}
+.hd{border-radius:6px;color:#fff;padding:5px 8px;font-weight:700;font-size:11.5pt}.hd small{display:block;font-weight:400;font-size:9.5pt}
+.a{background:#1D4ED8}.b{background:#0F766E}.c{background:#6D28D9}
+.ln{font-weight:700;display:flex;align-items:center}
+.ce{border-radius:6px;padding:5px 8px;border:1px solid #CBD9FB;background:#EEF3FE}.ce.y{border-color:#BFE3DE;background:#EAF7F5}.ce.z{border-color:#DACBFA;background:#F4EFFE}
+.ce ul{padding-left:13px;margin:0}.ce li{margin:0 0 1px}
+</style></head><body>
+<h1>Plan rozwoju zawodowego na 1 rok, 3 lata i 10 lat</h1>
+<p class="sub">Kamil Marczak, Informatyka Stosowana, semestr 5<br>grudzień 2026</p>
+
+<p>Od kilku lat robię aplikacje webowe, głównie w Next.js i TypeScripcie. Pracuję jako web developer w Alergeek Ventures, a w kole naukowym Solvro jestem CTO. Chcę iść w stronę architektury oprogramowania, czyli backendu, infrastruktury i systemów, w których część pracy wykonują modele językowe. Poniżej opisuję, skąd ten wybór i co muszę zrobić, żeby się tam znaleźć.</p>
+
+<h2>1. Trendy technologiczne</h2>
+<p>Korzystałem z listopadowego wydania Technology Radar firmy Thoughtworks [1] i z mapy trendów infuture.institute [2]. Radar przypisuje technologie do czterech pierścieni: Adopt, Trial, Assess i Caution. Mapa infuture jest ogólniejsza i w darmowej wersji pokazuje tylko nazwy trendów oraz to, czy dzieją się teraz, czy dopiero nadchodzą, więc jej powiązanie z IT to już moja interpretacja. Do tego sprawdziłem dane o rynku pracy. Wybrałem pięć trendów.</p>
+
+<h3>Agenci piszący kod</h3>
+<p>W ankiecie Stack Overflow z 2026 roku 66% osób używa asystentów albo agentów do kodowania, a bez AI pracuje już tylko 17% [4]. Radar poświęca temu dużą część wydania. Mniej pisze o samych modelach, a więcej o tym, co się wokół nich buduje: kontekście, testach i uprawnieniach. Uruchamianie agentów w odizolowanym środowisku trafiło od razu do Adopt [3]. Na mapie infuture odpowiada temu „Autonomizacja AI”, oznaczona jako trend, który dopiero nadejdzie. Dla mnie to codzienność, bo sam tak pracuję. Proste rzeczy robi się dzięki temu dużo szybciej, ale z tego samego powodu coraz trudniej na nich zarobić.</p>
+
+<h3>Sprawdzanie kodu zamiast pisania</h3>
+<p>Skoro kodu powstaje więcej, ktoś musi go sprawdzić. Testy mutacyjne przeszły w Radarze z Trial do Adopt, bo dobrze wyłapują testy napisane przez AI, które przechodzą, ale niczego nie sprawdzają [5]. W Trial jest podejście, w którym człowiek dokładnie ogląda tylko ryzykowne zmiany [6]. Z ankiety Stack Overflow wynika, że przy ważnych decyzjach AI zaufałoby 6,6% badanych [4]. Na mapie infuture jest też „Erozja kompetencji poznawczych” i tego się trochę obawiam, bo łatwo zatwierdzić działający kod, którego się do końca nie rozumie.</p>
+
+<h3>Dobieranie modelu do zadania</h3>
+<p>Małe modele językowe są w Radarze w Trial [7], a używanie najdroższego modelu do wszystkiego w Caution [8]. Przerabiałem to w praktyce przy Manfrodzie, agencie na Slacku, którego rozwijamy w firmie. Trzeba było zejść z kosztów, więc teraz tylko trudniejsze wątki idą do droższego modelu, długie rozmowy są skracane, a rzadko używane narzędzia nie siedzą w prompcie. Myślę, że takie decyzje będą normalną częścią projektowania systemów, tak jak dziś wybór bazy danych.</p>
+
+<h3>Bezpieczeństwo systemów z AI</h3>
+<p>Modelowanie zagrożeń jest w Adopt, a Radar wprost wymienia przy nim prompt injection [9]. W Trial jest analiza przepływów w systemach, które jednocześnie mają dostęp do prywatnych danych, czytają niezaufane treści i mogą coś wysłać na zewnątrz [10]. Agent podpięty do firmowego Slacka i poczty spełnia wszystkie trzy warunki. Dochodzą przepisy. Unijny Cyber Resilience Act od września 2026 nakazuje producentom zgłaszać wykorzystywane podatności, a większość obowiązków wejdzie w grudniu 2027 [11]. Nie każda aplikacja webowa pod to podpada, ale klienci i tak zaczną o to pytać.</p>
+
+<h3>Trudniejsze wejście do zawodu</h3>
+<p>Według No Fluff Jobs do juniorów trafia około 5,3% ofert [12]. Frontend, od którego zaczynałem, miał w 2024 roku 5% rynku, a w pierwszej połowie 2026 już 3,3%, i na jedną juniorską ofertę przychodzi tam średnio 146 zgłoszeń. Backend ma 17,5% ofert i jest największą kategorią [13]. Badanie ze Stanfordu pokazuje, że zatrudnienie osób w wieku 22–25 lat w zawodach narażonych na AI jest o 19% niższe, niż gdyby rosło tak jak w pozostałych, choć autorzy zaznaczają, że nie dowodzi to wpływu AI [14]. W infuture pasuje do tego „Dekonstrukcja pracy”. To był dla mnie najmocniejszy argument, żeby nie zostawać przy samym frontendzie.</p>
+
+<table><thead><tr><th style="width:19%">Trend</th><th style="width:25%">Szansa</th><th style="width:26%">Zagrożenie</th><th>Potrzebne kompetencje</th></tr></thead>
+<tr><td>Agenci piszący kod</td><td>mały zespół zrobi większy projekt</td><td>proste zlecenia tanieją</td><td>dzielenie pracy na zadania, CI, izolacja środowisk</td></tr>
+<tr><td>Sprawdzanie kodu</td><td>większa wartość osób, które rozumieją cały system</td><td>utrata wprawy, przepuszczanie błędów</td><td>testowanie, code review, monitoring</td></tr>
+<tr><td>Dobieranie modelu</td><td>tańsze funkcje AI, także dla małych firm</td><td>szybkie zmiany cen i modeli</td><td>mierzenie jakości odpowiedzi i kosztów</td></tr>
+<tr><td>Bezpieczeństwo AI</td><td>mało osób zna się na obu rzeczach</td><td>wyciek danych przez agenta</td><td>modelowanie zagrożeń, uprawnienia, podstawy prawa</td></tr>
+<tr><td>Wejście do zawodu</td><td>doświadczenie ze studiów bardziej się liczy</td><td>mało ofert, duża konkurencja</td><td>backend, samodzielność, kontakt z klientem</td></tr></table>
+
+<h2>2. Kierunek kariery</h2>
+<p>Docelowo chcę być architektem oprogramowania (Software Architect), a po drodze tech leadem. Taka osoba decyduje, z jakich części składa się system, jak się komunikują, gdzie trzymane są dane i co się stanie, gdy coś padnie. Musi też umieć to wytłumaczyć zespołowi i klientowi. Nie chciałbym przy tym przestać programować. Za dziesięć lat chcę to robić jako founder i CTO własnej firmy AI.</p>
+<p>Część tego już robię. Jestem głównym kontrybutorem Planera Solvro, z którego studenci PWr korzystają przy układaniu planu [15]. Sam zrobiłem RozliczKorki, aplikację dla korepetytorów [16]. W Manfrodzie mam najwięcej commitów w zespole [17]. Prywatnie utrzymuję serwer na Proxmoxie, opisany w OpenTofu i monitorowany Prometheusem z Grafaną. Gorzej wygląda to, co w takich projektach łatwo odłożyć na później. Planer i RozliczKorki nie mają automatycznych testów, a decyzji technicznych nigdzie porządnie nie spisuję.</p>
+<table><thead><tr><th style="width:24%">Wymagane w tej roli</th><th style="width:38%">Co umiem</th><th>Czego brakuje</th></tr></thead>
+<tr><td>Programowanie</td><td>TypeScript, React i Next.js na co dzień, trochę Kotlina, Pythona i Rusta</td><td>drugi język na backendzie używany w pracy</td></tr>
+<tr><td>Bazy danych i backend</td><td>PostgreSQL, Redis, REST i tRPC, OAuth, Stripe</td><td>optymalizacja zapytań, kolejki, praca pod dużym ruchem</td></tr>
+<tr><td>Infrastruktura</td><td>Docker, Coolify, OpenTofu, własny monitoring</td><td>chmura publiczna w większej skali</td></tr>
+<tr><td>Systemy z AI</td><td>agent używany codziennie w firmie, serwer MCP w Planerze</td><td>systematyczna ocena jakości odpowiedzi</td></tr>
+<tr><td>Testy</td><td>testy w Manfrodzie, CI w większości projektów</td><td>testy w Planerze i RozliczKorkach, testy obciążeniowe</td></tr>
+<tr><td>Bezpieczeństwo</td><td>logowanie i passkeys, dwa pluginy do Better Auth, praca przy platformie do pentestów</td><td>modelowanie zagrożeń</td></tr>
+<tr><td>Architektura i zespół</td><td>CTO w kole, code review</td><td>dokumentowanie decyzji, teoria, prowadzenie ludzi w dłuższym projekcie</td></tr></table>
+<p>Najważniejsze luki to dla mnie testy, zachowanie systemu pod obciążeniem i dokumentowanie decyzji. Od nich zaczynam.</p>
+
+<h2>3. Plan rozwoju</h2>
+<h3>Najbliższy rok (2027)</h3>
+<p>Najwięcej nauczę się na projektach, które już działają i mają użytkowników, dlatego nie planuję w tym roku nowych.</p>
+<table><thead><tr><th style="width:15%">Kiedy</th><th style="width:46%">Co robię</th><th>Po czym poznam, że zrobione</th></tr></thead>
+<tr><td>do marca</td><td>Testy w Planerze: integracja z USOS, logowanie i zapisywanie planu</td><td>testy przechodzą w CI i blokują merge, gdy coś zepsują</td></tr>
+<tr><td>do czerwca</td><td>Testy obciążeniowe Planera w k6 i poprawa najwolniejszych zapytań przed jesiennymi zapisami</td><td>krótki raport z czasami odpowiedzi przed zmianami i po nich</td></tr>
+<tr><td>do września</td><td>Zestaw ok. 50 prawdziwych zadań do oceny Manfroda po każdej zmianie modelu lub promptu</td><td>wynik i koszt widoczne przy każdym PR, który tego dotyczy</td></tr>
+<tr><td>do grudnia</td><td>Model zagrożeń dla Manfroda: co może przeczytać, co wysłać i kto może go oszukać</td><td>dokument w repozytorium i naprawione najpoważniejsze problemy</td></tr>
+<tr><td>cały rok</td><td>Spisywanie ważniejszych decyzji technicznych w Planerze i RozliczKorkach</td><td>min. 5 krótkich notatek (ADR) w repozytoriach</td></tr>
+<tr><td>cały rok</td><td>Książka „Designing Data-Intensive Applications” i opisy dwóch projektów w portfolio</td><td>notatki z każdego rozdziału, dwa wpisy na kamilmarczak.pl</td></tr></table>
+
+<h3>Do 3 lat (2028–2029)</h3>
+<table><thead><tr><th style="width:15%">Kiedy</th><th style="width:46%">Co robię</th><th>Po czym poznam, że zrobione</th></tr></thead>
+<tr><td>początek 2028</td><td>Praca inżynierska, najchętniej o jakości i kosztach systemów z agentami</td><td>obrona</td></tr>
+<tr><td>2028</td><td>Przejście na stanowisko z przewagą backendu, w obecnej firmie albo w innej</td><td>min. rok pracy, w której odpowiadam za konkretny serwis na produkcji</td></tr>
+<tr><td>koniec 2028</td><td>Certyfikat iSAQB CPSA-F z podstaw architektury [18]</td><td>zdany egzamin</td></tr>
+<tr><td>połowa 2029</td><td>Studia magisterskie, zaocznie albo dziennie, zależnie od pracy</td><td>obrona</td></tr>
+<tr><td>do końca 2029</td><td>Poprowadzenie projektu w zespole kilku osób od ustaleń z klientem do utrzymania</td><td>projekt działa na produkcji min. pół roku, decyzje są spisane</td></tr></table>
+
+<h3>Do 10 lat (2030–2036)</h3>
+<table><thead><tr><th style="width:15%">Kiedy</th><th style="width:46%">Co robię</th><th>Po czym poznam, że zrobione</th></tr></thead>
+<tr><td>ok. 2031</td><td>Tech lead jednego produktu</td><td>stanowisko oraz zespół, który wydaje zmiany beze mnie</td></tr>
+<tr><td>ok. 2034</td><td>Architekt odpowiedzialny za kilka systemów</td><td>co najmniej dwa zespoły pracują na rozwiązaniach, które zaprojektowałem</td></tr>
+<tr><td>ok. 2036</td><td>Founder i CTO własnej firmy, która buduje agentów AI dla innych firm</td><td>produkt ma płacących klientów, a zespół co najmniej 5 osób</td></tr>
+<tr><td>na bieżąco</td><td>Wystąpienia, open source i uczenie młodszych osób, najpierw w Solvro</td><td>jedno wystąpienie i jedna osoba pod opieką rocznie</td></tr></table>
+<p>Ostatniej tabeli nie traktuję zbyt dosłownie. Dziesięć lat temu nikt nie wpisałby do takiego planu pracy z agentami, więc będę go poprawiał co roku w grudniu.</p>
+
+<div class="fig"><svg viewBox="0 18 1000 200" width="100%" style="display:block;margin:0 0 8px" font-family="Cal,Calibri,Arial"><g id="r"></g></svg><div class="grid"><div></div><div class="hd a">1 rok<small>2027, uzupełnienie braków</small></div><div class="hd b">3 lata<small>2028–2029, backend i zespół</small></div><div class="hd c">10 lat<small>2030–2036, całe systemy</small></div><div class="ln">Rola</div><div class="ce ">Web developer, CTO w Solvro</div><div class="ce y">Backend lub full-stack developer</div><div class="ce z">Tech lead, Software Architect, na końcu founder i CTO</div><div class="ln">Technologia</div><div class="ce "><ul><li>testy i CI w Planerze</li><li>k6, optymalizacja PostgreSQL</li><li>ocena jakości agentów</li></ul></div><div class="ce y"><ul><li>serwis na produkcji pod moją opieką</li><li>kolejki, praca pod dużym ruchem</li><li>chmura publiczna</li></ul></div><div class="ce z"><ul><li>architektura kilku systemów</li><li>wspólne rozwiązania dla zespołów</li></ul></div><div class="ln">Edukacja</div><div class="ce ">Designing Data-Intensive Applications</div><div class="ce y"><ul><li>inżynier, potem magister</li><li>certyfikat iSAQB CPSA-F</li></ul></div><div class="ce z"><ul><li>wystąpienia i open source</li><li>uczenie młodszych osób</li></ul></div><div class="ln">Efekt</div><div class="ce "><ul><li>raport z testów obciążeniowych</li><li>model zagrożeń Manfroda</li><li>5 notatek ADR</li></ul></div><div class="ce y">projekt poprowadzony od ustaleń do utrzymania</div><div class="ce z"><ul><li>dwa zespoły na moich rozwiązaniach</li><li>własna firma z płacącymi klientami</li></ul></div></div>
+<p class="cap">Rys. 1. Mapa drogowa na 1 rok, 3 lata i 10 lat (oś bez zachowania skali)</p></div>
+
+<h2>4. Refleksja i ryzyko</h2>
+<h3>Dlaczego ta ścieżka ma przyszłość?</h3>
+<p>Wygenerowanie kodu jest coraz tańsze, ale ktoś dalej musi zdecydować, co ma powstać, i odpowiadać, kiedy przestanie działać. Raport World Economic Forum umieszcza programistów wśród najszybciej rosnących zawodów do 2030 roku [19]. Są też gorsze wiadomości. Na umowach o pracę widełki w kategorii Architecture spadły w rok o około 11% [12], więc sam tytuł architekta niczego nie gwarantuje. Liczę bardziej na to, że umiejętność ułożenia całego systemu przyda się niezależnie od nazwy stanowiska.</p>
+<h3>Jak AI może zmienić tę rolę?</h3>
+<p>Architekt będzie projektował system dla ludzi i dla agentów, którzy w nim pracują. Trzeba ustalić, co agent może zmienić sam, co ktoś musi zatwierdzić i skąd agent ma wiedzieć, jak działa projekt. W Manfrodzie już to widać, bo potrafi on poprawiać własny kod i trzeba było wyznaczyć pliki, których nie wolno mu ruszać. Zespoły pewnie się zmniejszą, więc architekt będzie bliżej klienta. Część typowych porad, na przykład jaki wzorzec zastosować, przejmą modele.</p>
+<h3>Które umiejętności stracą, a które zyskają?</h3>
+<p>Straci to, od czego sam zaczynałem: przepisywanie projektów graficznych na komponenty, proste panele i sklepy oraz znajomość jednego frameworka na pamięć. Zyska czytanie cudzego kodu, szukanie błędów w działającym systemie, testowanie, bezpieczeństwo i liczenie kosztów. Dojdzie do tego zwykłe dogadywanie się z ludźmi, bo często problemem jest to, że nikt nie ustalił, co właściwie ma powstać.</p>
+<h3>Co zrobię, jeśli specjalizacja mocno się zmieni?</h3>
+<p>Raz w roku sprawdzę, ile jest ofert na role, które mnie interesują, i czego wymagają. Jeśli architektów będzie się szukać wyraźnie mniej, najbliżej mam do AI engineera, bo agentami zajmuję się już teraz, a drugą opcją jest DevOps lub platform engineering, gdzie przyda się to, co robię na własnym serwerze. Własną firmę mogę też zacząć wcześniej i od czegoś mniejszego, na przykład od RozliczKorków.</p>
+<p>Bliższe ryzyko to brak czasu. Praca, studia i koło naraz już teraz się na siebie nakładają. Jeśli dwa terminy z rzędu z planu na 2027 rok się przesuną, odpuszczę książkę i wpisy, a zostawię testy i ocenę agenta, bo one najbardziej przydają się w pracy.</p>
+
+<h2>Źródła</h2>
+<p style="font-size:10pt">Dostęp do stron: 17.12.2026. Wyniki ankiety Stack Overflow, dane No Fluff Jobs i raport WEF podaję za artykułami, które je omawiają.</p>
+<ol id="s"></ol>
+<script>
+const S=[["Thoughtworks, Technology Radar vol. 35, listopad 2026","https://www.thoughtworks.com/radar"],
+["infuture.institute, Mapa trendów","https://mapa.infuture.institute/"],
+["Technology Radar, Agent sandboxing","https://www.thoughtworks.com/radar/techniques/agent-sandboxing"],
+["DEVOPSdigest, omówienie Stack Overflow Developer Survey 2026","https://devopsdigest.com/developers-positive-about-ai-trust-remains-conditional"],
+["Technology Radar, Mutation testing","https://www.thoughtworks.com/radar/techniques/mutation-testing"],
+["Technology Radar, Risk-tiered human oversight","https://www.thoughtworks.com/radar/techniques/risk-tiered-human-oversight"],
+["Technology Radar, Small language models","https://www.thoughtworks.com/radar/techniques/small-language-models"],
+["Technology Radar, Blanket frontier model usage","https://www.thoughtworks.com/radar/techniques/blanket-frontier-model-usage"],
+["Technology Radar, Threat modeling","https://www.thoughtworks.com/radar/techniques/threat-modeling"],
+["Technology Radar, Toxic flow analysis for AI","https://www.thoughtworks.com/radar/techniques/toxic-flow-analysis-for-ai"],
+["Komisja Europejska, Cyber Resilience Act","https://digital-strategy.ec.europa.eu/en/policies/cyber-resilience-act"],
+["Antyweb, Odbicie na rynku pracy IT, 15.01.2026","https://antyweb.pl/rynek-pracy-w-it-2026"],
+["Antyweb, Rynek IT pęka w szwach, 3.07.2026","https://antyweb.pl/rynek-pracy-it-2026"],
+["Stanford Digital Economy Lab, 12.08.2026","https://digitaleconomy.stanford.edu/news/canariesaug26/"],
+["Solvro Planer, repozytorium","https://github.com/Solvro/web-planer"],
+["RozliczKorki","https://rozliczkorki.pl"],
+["Manfrod, repozytorium","https://github.com/Alergeek-Ventures/manfrod"],
+["iSAQB, CPSA Foundation Level","https://www.isaqb.org/certifications/cpsa-certifications/cpsa-foundation-level/"],
+["Digital Skills and Jobs Platform, omówienie Future of Jobs Report 2025","https://digital-skills-jobs.europa.eu/en/latest/news/great-skills-reset-wefs-future-jobs-report-2025-catch-22-future-work"]];
+document.getElementById('s').innerHTML=S.map(([t,u])=>`<li>${t}, <a href="${u}">${u}</a></li>`).join('');
+const M=[[0,'III 2027','Testy','w Planerze'],[0,'VI 2027','Testy','obciążeniowe'],[0,'IX 2027','Ocena jakości','Manfroda'],[0,'XII 2027','Model','zagrożeń'],
+[1,'pocz. 2028','Dyplom','inżyniera'],[1,'kon. 2028','Certyfikat','CPSA-F'],[1,'poł. 2029','Dyplom','magistra'],[1,'kon. 2029','Poprowadzony','projekt'],
+[2,'ok. 2031','Tech','lead'],[2,'ok. 2034','Software','Architect'],[2,'ok. 2036','Founder i CTO','firmy AI']];
+const C=['#1D4ED8','#0F766E','#6D28D9'],y=116,w=1000/3,n=[0,0,0],tot=[4,4,3];let g='';
+C.forEach((c,i)=>g+=`<rect x="${i*w}" y="${y-5}" width="${w}" height="10" fill="${c}"/>`);
+M.forEach((m,i)=>{const k=m[0],x=k*w+w*(n[k]+.5)/tot[k],up=i%2==0,c=C[k],b=up?y-80:y+55;n[k]++;
+g+=`<line x1="${x}" x2="${x}" y1="${y}" y2="${up?y-38:y+38}" stroke="${c}" stroke-width="1.5"/><rect x="${x-9}" y="${y-9}" width="18" height="18" transform="rotate(45 ${x} ${y})" fill="#fff" stroke="${c}" stroke-width="3.5"/><text x="${x}" y="${b}" text-anchor="middle" font-size="18"><tspan x="${x}" font-weight="700" fill="${c}">${m[1]}</tspan><tspan x="${x}" dy="18">${m[2]}</tspan><tspan x="${x}" dy="17">${m[3]}</tspan></text>`});
+document.getElementById('r').innerHTML=g;
+</script></body></html>
